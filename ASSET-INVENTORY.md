@@ -2,7 +2,7 @@
 
 ## Summary
 
-The current asset library contains one branding image, one character portrait, and one evidence image. All paths are relative to the repository root.
+The current asset library contains one branding image, four character portraits, and one evidence image. All paths are relative to the repository root.
 
 ## Inventory
 
@@ -10,12 +10,18 @@ The current asset library contains one branding image, one character portrait, a
 |---|---|---|---|---:|---:|---|
 | BRAND-001 | `assets/branding/configuration-cover.png` | Branding / title artwork | PNG | 1254 x 1254 | 2,426,862 bytes | `F6984DF119151BA23C6B22D17E4E46E1B152E1EE8C95B519C2464CBB63836FF6` |
 | CHAR-001 | `assets/characters/sebastian-solenne.png` | Character portrait | PNG | 1536 x 1024 | 2,763,706 bytes | `7E38D2FE7EECAA620095BF2F1CF5E4570904D0886A2A909E4F64A463B431C0B0` |
+| CHAR-002 | `assets/characters/cameron-lindell.png` | Character portrait | PNG | 1536 x 1024 | 2,736,050 bytes | `C53381471A0B1272ABF1C7745E9071B55C4D9EE3D330EFF038135A8ABADCFDA3` |
+| CHAR-003 | `assets/characters/quentin-monroe.png` | Character portrait | PNG | 1536 x 1024 | 2,830,302 bytes | `6C6C2FC128B0ED6F107B88018645139D6173EA150978D0049A71AB3D173406F3` |
+| CHAR-004 | `assets/characters/moth.png` | Character portrait | PNG | 1536 x 1024 | 2,999,629 bytes | `F71090C9C4BE35B82340CB4C57D28ECAE85DCD43D4C35713767C6FA8044DB57E` |
 | EV-RM11-E001 | `assets/evidence/rm11-e001-after-the-circle.webp` | Evidence / scene | WebP | 1536 x 1024 | 231,006 bytes | `902566D8C531CB5D7FB08E6DB90C4BDCDB7AE144B15C139CA675E0FE2BA3CC12` |
 
 ## Intended usage
 
 - `BRAND-001`: primary title-screen artwork and social/cover preview.
 - `CHAR-001`: Sebastian Solenne linked subject profile and character references.
+- `CHAR-002`: Cameron Lindell dossier portrait.
+- `CHAR-003`: Quentin Monroe dossier portrait.
+- `CHAR-004`: Moth dossier portrait.
 - `EV-RM11-E001`: first evidence item for Room 11, retaining the supplied `RM11-E001` identifier.
 
 ## Asset rules

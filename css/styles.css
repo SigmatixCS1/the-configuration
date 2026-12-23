@@ -344,6 +344,19 @@ p {
   line-height: 1.45;
 }
 
+.card-copy .record-role {
+  margin-top: 5px;
+  color: var(--cyan);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.detail-body .record-role {
+  margin-top: 8px;
+  color: var(--cyan);
+  font-weight: 600;
+}
+
 .tag {
   display: inline-block;
   margin-bottom: 7px;

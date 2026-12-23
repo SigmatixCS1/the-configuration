@@ -11,7 +11,8 @@
       "kind": "person",
       "summary": "Digital investigator and archive custodian.",
       "profile": "Data pending.",
-      "portrait": null,
+      "role": "Independent Investigator",
+      "portrait": "assets/characters/cameron-lindell.png",
       "status": "Pending canonical detail",
       "evidenceIds": [],
       "relatedIds": []
@@ -22,7 +23,20 @@
       "kind": "person",
       "summary": "Subject record awaiting approved investigation detail.",
       "profile": "Data pending.",
-      "portrait": null,
+      "role": "Occult Contact",
+      "portrait": "assets/characters/moth.png",
+      "status": "Pending canonical detail",
+      "evidenceIds": [],
+      "relatedIds": []
+    },
+    {
+      "id": "SUBJECT-QUENTIN-MONROE",
+      "name": "Quentin Monroe",
+      "kind": "person",
+      "summary": "Dossier awaiting approved investigation details.",
+      "profile": "Data pending.",
+      "role": "Builder / Engineer",
+      "portrait": "assets/characters/quentin-monroe.png",
       "status": "Pending canonical detail",
       "evidenceIds": [],
       "relatedIds": []

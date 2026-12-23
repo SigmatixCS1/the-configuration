@@ -267,6 +267,7 @@
           <div class="card-copy">
             <span class="tag">${escapeHtml(item.kind)}</span>
             <h3>${escapeHtml(item.name)}</h3>
+            ${item.role ? `<p class="record-role">${escapeHtml(item.role)}</p>` : ""}
             <p>${escapeHtml(item.summary)}</p>
           </div>
         </a>
@@ -377,6 +378,7 @@
         <article class="detail-body">
           <span class="tag">${escapeHtml(item.kind)}</span>
           <h1>${escapeHtml(item.name)}</h1>
+          ${item.role ? `<p class="record-role">Role: ${escapeHtml(item.role)}</p>` : ""}
           <p>${escapeHtml(item.profile || item.summary)}</p>
           ${evidenceLinks || relatedLinks ? `
             <div class="relation-list" aria-label="Related records">

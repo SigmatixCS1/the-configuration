@@ -23,6 +23,39 @@
       "usage": ["subject-profile", "character-reference"]
     },
     {
+      "id": "CHAR-002",
+      "path": "assets/characters/cameron-lindell.png",
+      "category": "character",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2736050,
+      "sha256": "C53381471A0B1272ABF1C7745E9071B55C4D9EE3D330EFF038135A8ABADCFDA3",
+      "usage": ["subject-profile", "character-reference"]
+    },
+    {
+      "id": "CHAR-003",
+      "path": "assets/characters/quentin-monroe.png",
+      "category": "character",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2830302,
+      "sha256": "6C6C2FC128B0ED6F107B88018645139D6173EA150978D0049A71AB3D173406F3",
+      "usage": ["subject-profile", "character-reference"]
+    },
+    {
+      "id": "CHAR-004",
+      "path": "assets/characters/moth.png",
+      "category": "character",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2999629,
+      "sha256": "F71090C9C4BE35B82340CB4C57D28ECAE85DCD43D4C35713767C6FA8044DB57E",
+      "usage": ["subject-profile", "character-reference"]
+    },
+    {
       "id": "EV-RM11-E001",
       "path": "assets/evidence/rm11-e001-after-the-circle.webp",
       "category": "evidence",
