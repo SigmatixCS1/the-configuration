@@ -1,0 +1,132 @@
+# Technical Specification
+
+## Product shape
+
+The application is an investigative narrative interface built as a static, responsive web experience. The initial release should require no server or database; content is loaded from local JSON and assets.
+
+## Proposed structure
+
+```text
+/
+├── index.html
+├── assets/
+├── data/
+├── css/
+├── js/
+├── asset-manifest.json
+├── ASSET-INVENTORY.md
+├── TECHNICAL-SPECIFICATION.md
+└── AGENT-INSTRUCTIONS.md
+```
+
+## Phase implementation
+
+### Phase 1 — Foundation
+
+- Maintain canonical asset and content identifiers.
+- Define the subject, evidence, and incident data models.
+- Establish the visual and interaction conventions for later phases.
+
+### Phase 2 — Investigative data
+
+- Create JSON records for Cameron, Moth, Sebastian, Radiant Path, and the Alderline incident.
+- Use stable identifiers and explicit relationships.
+- Keep narrative copy separate from presentation code.
+
+### Phase 3 — Application interface
+
+- Implement a title screen, dashboard, evidence viewer, and linked subject profiles.
+- Evidence detail pages or views must link to the subject and incident records that they reference.
+
+### Phase 4 — Integration
+
+- Provide a responsive layout for narrow and wide screens.
+- Support Telegram deep navigation with stable routes and direct evidence links.
+- Preserve browser back/forward behavior where applicable.
+
+### Phase 5 — Deployment
+
+- Publish the static application through GitHub Pages.
+- Configure Telegram navigation and BotFather values only after a public URL is available.
+- Run live navigation and evidence-link checks.
+
+## Data conventions
+
+Every record should use a stable, uppercase, human-readable ID. Cross-record references should use IDs rather than filenames or display names.
+
+Recommended minimum schemas:
+
+```json
+{
+  "id": "SUBJECT-...",
+  "name": "...",
+  "kind": "person|organization|incident",
+  "summary": "...",
+  "profile": "...",
+  "evidenceIds": [],
+  "relatedIds": []
+}
+```
+
+```json
+{
+  "id": "EV-...",
+  "title": "...",
+  "kind": "...",
+  "asset": "assets/evidence/file",
+  "summary": "...",
+  "subjectIds": [],
+  "incidentIds": [],
+  "capturedAt": null
+}
+```
+
+## URL behavior
+
+Use hash routes or query parameters during the initial static deployment if they avoid server routing requirements. Each evidence item should have a reproducible route, for example `#/evidence/RM11-E001`.
+
+## Front-end constraints
+
+- Use semantic HTML.
+- Keep JavaScript framework-free unless the project gains a requirement that justifies a framework.
+- Use local assets and local JSON before introducing external services.
+- Support keyboard navigation and visible focus states.
+- Avoid hiding essential evidence behind hover-only interactions.
+- Preserve readable contrast in dark and neon visual treatments.
+- Test at narrow mobile widths and common desktop widths.
+
+## Validation
+
+Before Phase 1 is considered complete:
+
+- Every asset listed in `asset-manifest.json` must exist.
+- Every inventory SHA-256 hash must match the source file.
+- Markdown links and relative paths must resolve.
+- No placeholder route should be presented as live functionality.
+
+## Phase 2 implementation status
+
+The Phase 2 static application foundation currently provides:
+
+- Hash-based routes for all six established archive sections.
+- A mobile-first bottom navigation and desktop top navigation.
+- Local JSON records for the named subjects, organization, incident, and one approved evidence item.
+- Direct dossier and evidence routes.
+- Telegram Mini App initialization through `window.Telegram.WebApp` when available.
+- Graceful text and image fallbacks for unresolved or missing data.
+
+Canonical narrative details must remain unpopulated until the creative director supplies approved information.
+
+## Phase 3 release-preparation status
+
+GitHub Pages is the appropriate first controlled HTTPS hosting method because the application is a static site. No repository, branch, Pages domain, bot, or Telegram Mini App has been configured or published.
+
+The implementation supports:
+
+- Telegram theme parameter and viewport updates.
+- Telegram native BackButton visibility and route navigation.
+- Standalone browser behavior without Telegram APIs.
+- Hash-based direct routes compatible with static hosting.
+- Repository-relative asset paths.
+
+BotFather configuration and live Telegram testing remain blocked on an approved HTTPS deployment URL and bot target.

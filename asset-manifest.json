@@ -1,0 +1,37 @@
+{
+  "assets": [
+    {
+      "id": "BRAND-001",
+      "path": "assets/branding/configuration-cover.png",
+      "category": "branding",
+      "format": "PNG",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2426862,
+      "sha256": "F6984DF119151BA23C6B22D17E4E46E1B152E1EE8C95B519C2464CBB63836FF6",
+      "usage": ["title-screen", "cover-preview"]
+    },
+    {
+      "id": "CHAR-001",
+      "path": "assets/characters/sebastian-solenne.png",
+      "category": "character",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2763706,
+      "sha256": "7E38D2FE7EECAA620095BF2F1CF5E4570904D0886A2A909E4F64A463B431C0B0",
+      "usage": ["subject-profile", "character-reference"]
+    },
+    {
+      "id": "EV-RM11-E001",
+      "path": "assets/evidence/rm11-e001-after-the-circle.webp",
+      "category": "evidence",
+      "format": "WEBP",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 231006,
+      "sha256": "902566D8C531CB5D7FB08E6DB90C4BDCDB7AE144B15C139CA675E0FE2BA3CC12",
+      "usage": ["evidence-viewer"]
+    }
+  ]
+}

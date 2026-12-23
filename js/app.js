@@ -1,0 +1,489 @@
+(() => {
+  "use strict";
+
+  const app = document.querySelector("#app");
+  const sections = [
+    { id: "timeline", label: "Timeline", icon: "timeline" },
+    { id: "dossiers", label: "Dossiers", icon: "dossiers" },
+    { id: "cases", label: "Case Files", icon: "cases" },
+    { id: "connections", label: "Connections", icon: "connections" },
+    { id: "anomalies", label: "Anomalies", icon: "anomalies" },
+    { id: "locations", label: "Locations", icon: "locations" }
+  ];
+
+  let archive = null;
+  let loadError = "";
+  let activeRoute = "";
+  let telegram = null;
+  let routeHistory = [];
+
+  const icons = {
+    timeline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2"/></svg>',
+    dossiers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5.5 20c.7-4 2.9-6 6.5-6s5.8 2 6.5 6"/></svg>',
+    cases: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 7h18v12H3zM8 7V4h8v3"/><path d="M3 12h18"/></svg>',
+    connections: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 11l10-5M7 13l10 5"/></svg>',
+    anomalies: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.01"/></svg>',
+    locations: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1116 0z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+  };
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function routeParts() {
+    const hash = window.location.hash.replace(/^#\/?/, "");
+    if (!hash) return ["home"];
+    return hash.split("/").map(decodeURIComponent);
+  }
+
+  function navigate(route) {
+    window.location.hash = route;
+  }
+
+  function currentRouteKey(parts = routeParts()) {
+    return parts.join("/");
+  }
+
+  function syncTelegramBackButton() {
+    if (!telegram || !telegram.BackButton) return;
+
+    const isHome = currentRouteKey() === "home";
+    if (isHome) {
+      telegram.BackButton.hide();
+    } else {
+      telegram.BackButton.show();
+    }
+  }
+
+  function syncRouteHistory() {
+    const key = currentRouteKey();
+    const existingIndex = routeHistory.lastIndexOf(key);
+
+    if (existingIndex >= 0) {
+      routeHistory = routeHistory.slice(0, existingIndex + 1);
+    } else {
+      routeHistory.push(key);
+    }
+
+    if (routeHistory.length > 30) {
+      routeHistory = routeHistory.slice(-30);
+    }
+  }
+
+  function applyTelegramTheme() {
+    if (!telegram) return;
+
+    const theme = telegram.themeParams || {};
+    const validHex = /^#[0-9a-f]{6}$/i;
+    const setThemeColor = (name, value, fallback) => {
+      if (validHex.test(value || "")) {
+        document.documentElement.style.setProperty(name, value);
+        return;
+      }
+      document.documentElement.style.setProperty(name, fallback);
+    };
+
+    setThemeColor("--tg-bg-color", theme.bg_color, "#090d12");
+    setThemeColor("--tg-text-color", theme.text_color, "#edf7f6");
+    setThemeColor("--tg-button-color", theme.button_color, "#66d9de");
+    setThemeColor("--tg-header-color", theme.header_bg_color, "#090d12");
+    setThemeColor("--tg-muted-color", theme.hint_color, "#98a9ad");
+
+    document.documentElement.style.setProperty(
+      "--tg-viewport-height",
+      `${telegram.viewportHeight || window.innerHeight}px`
+    );
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme.header_bg_color || "#090d12");
+    }
+  }
+
+  function setupTelegram() {
+    telegram = window.Telegram && window.Telegram.WebApp;
+    if (!telegram) return;
+
+    telegram.ready();
+    telegram.expand();
+    applyTelegramTheme();
+
+    if (typeof telegram.onEvent === "function") {
+      telegram.onEvent("themeChanged", applyTelegramTheme);
+      telegram.onEvent("viewportChanged", applyTelegramTheme);
+    }
+
+    if (typeof telegram.setHeaderColor === "function") {
+      telegram.setHeaderColor("bg_color");
+    }
+    if (typeof telegram.setBackgroundColor === "function") {
+      telegram.setBackgroundColor("bg_color");
+    }
+
+    if (telegram.BackButton) {
+      telegram.BackButton.onClick(() => {
+        if (routeHistory.length > 1) {
+          const target = routeHistory[routeHistory.length - 2];
+          window.location.hash = target === "home" ? "" : `/${target}`;
+        } else {
+          window.location.hash = "";
+        }
+      });
+    }
+  }
+
+  function shellHtml(content) {
+    const navItems = sections.map(section => `
+      <button class="nav-button" type="button" data-route="${section.id}" ${activeRoute === section.id ? 'aria-current="page"' : ""}>
+        ${icons[section.icon]}
+        <span>${escapeHtml(section.label)}</span>
+      </button>
+    `).join("");
+
+    return `
+      <header class="topbar">
+        <img class="brand-mark" src="assets/branding/configuration-cover.png" alt="" data-fallback-label="TC">
+        <div class="identity">
+          <p class="identity__title">The Configuration</p>
+          <p class="identity__subtitle">Cameron Lindell Archive</p>
+        </div>
+        <span class="status">${escapeHtml(archive?.archive.status || "Archive")}</span>
+      </header>
+      <main id="main-content" class="main" tabindex="-1">
+        ${loadError ? `<div class="error-banner" role="alert">${escapeHtml(loadError)}</div>` : ""}
+        ${content}
+      </main>
+      <nav class="bottom-nav" aria-label="Archive sections">${navItems}</nav>
+    `;
+  }
+
+  function fallbackImage(label) {
+    const safe = escapeHtml(label || "Image unavailable");
+    return `<div class="image-fallback" role="img" aria-label="${safe}"><span>Image<br>unavailable</span></div>`;
+  }
+
+  function imageHtml(path, alt, className) {
+    if (!path) return fallbackImage(alt);
+    return `<img class="${escapeHtml(className)}" src="${escapeHtml(path)}" alt="${escapeHtml(alt)}" loading="lazy" data-fallback="true">`;
+  }
+
+  function pageHeading(eyebrow, title, count) {
+    return `
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">${escapeHtml(eyebrow)}</p>
+          <h1>${escapeHtml(title)}</h1>
+        </div>
+        ${count != null ? `<span class="record-count">${escapeHtml(count)} records</span>` : ""}
+      </div>
+    `;
+  }
+
+  function emptyState(title = "No records available", detail = "This archive section is ready for approved data.") {
+    return `
+      <div class="empty-state">
+        <strong>${escapeHtml(title)}</strong>
+        <span>${escapeHtml(detail)}</span>
+      </div>
+    `;
+  }
+
+  function homePage() {
+    const recentEvidence = archive.evidence.slice(0, 3);
+    const quickLinks = [
+      ["timeline", "Investigation Timeline", "Chronology"],
+      ["dossiers", "Character Dossiers", "Subjects"],
+      ["cases", "Case Files", "Evidence"],
+      ["connections", "Connections", "Relations"],
+      ["anomalies", "Anomalies", "Unresolved data"],
+      ["locations", "Location Archive", "Places"]
+    ].map(([route, title, detail]) => `
+      <a class="quick-link" href="#/${route}">
+        <strong>${escapeHtml(title)}</strong>
+        <small>${escapeHtml(detail)}</small>
+      </a>
+    `).join("");
+
+    const evidenceCards = recentEvidence.length
+      ? recentEvidence.map(evidenceCard).join("")
+      : emptyState();
+
+    return `
+      ${pageHeading("Digital investigative archive", "Cameron Lindell", null)}
+      <section class="hero" aria-label="The Configuration title artwork">
+        ${imageHtml("assets/branding/configuration-cover.png", "The Configuration cover artwork", "")}
+        <div class="hero-copy">
+          <p class="eyebrow">Archive interface</p>
+          <h1>The Configuration</h1>
+          <p>Cameron Lindell's digital investigative archive</p>
+        </div>
+      </section>
+      <section aria-labelledby="quick-heading">
+        <div class="section-heading"><h2 id="quick-heading">Archive sections</h2></div>
+        <div class="quick-grid">${quickLinks}</div>
+      </section>
+      <section aria-labelledby="evidence-heading">
+        <div class="section-heading">
+          <h2 id="evidence-heading">Recent evidence</h2>
+          <a href="#/cases">View case files</a>
+        </div>
+        <div class="card-grid">${evidenceCards}</div>
+      </section>
+    `;
+  }
+
+  function evidenceCard(item) {
+    return `
+      <article class="card">
+        <a class="card-button" href="#/evidence/${encodeURIComponent(item.id)}">
+          ${imageHtml(item.asset, item.title, "card-image")}
+          <div class="card-copy">
+            <span class="tag">${escapeHtml(item.kind)}</span>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.summary)}</p>
+          </div>
+        </a>
+      </article>
+    `;
+  }
+
+  function subjectCard(item) {
+    return `
+      <article class="card">
+        <a class="card-button" href="#/dossier/${encodeURIComponent(item.id)}">
+          ${imageHtml(item.portrait, item.name, "card-image")}
+          <div class="card-copy">
+            <span class="tag">${escapeHtml(item.kind)}</span>
+            <h3>${escapeHtml(item.name)}</h3>
+            <p>${escapeHtml(item.summary)}</p>
+          </div>
+        </a>
+      </article>
+    `;
+  }
+
+  function timelinePage() {
+    activeRoute = "timeline";
+    const timeline = archive.timeline || [];
+    const content = timeline.length
+      ? `<ol class="timeline">${timeline.map(item => `
+          <li class="timeline-item">
+            <time>${escapeHtml(item.date || "Date pending")}</time>
+            <p>${escapeHtml(item.summary)}</p>
+          </li>`).join("")}</ol>`
+      : emptyState("Timeline pending", "No approved chronology entries are in the archive.");
+    return `${pageHeading("Investigation", "Investigation Timeline", timeline.length)}${content}`;
+  }
+
+  function dossiersPage() {
+    activeRoute = "dossiers";
+    const subjects = archive.subjects || [];
+    const content = subjects.length
+      ? `<div class="card-grid">${subjects.map(subjectCard).join("")}</div>`
+      : emptyState("No dossiers available", "Future character and organization records will appear here.");
+    return `${pageHeading("Archive subjects", "Character Dossiers", subjects.length)}${content}`;
+  }
+
+  function casesPage() {
+    activeRoute = "cases";
+    const evidence = archive.evidence || [];
+    const content = evidence.length
+      ? `<div class="card-grid">${evidence.map(evidenceCard).join("")}</div>`
+      : emptyState("No case files available", "Approved evidence records will appear here.");
+    return `${pageHeading("Case records", "Case Files", evidence.length)}${content}`;
+  }
+
+  function genericListPage(route, title, eyebrow, key) {
+    activeRoute = route;
+    const records = archive[key] || [];
+    const content = records.length
+      ? `<div class="card-grid">${records.map(record => `
+          <article class="card">
+            <div class="card-button">
+              ${imageHtml(record.asset || record.portrait, record.name || record.title, "card-image")}
+              <div class="card-copy">
+                <span class="tag">${escapeHtml(record.kind || "Record")}</span>
+                <h3>${escapeHtml(record.name || record.title)}</h3>
+                <p>${escapeHtml(record.summary || "Data pending.")}</p>
+              </div>
+            </div>
+          </article>`).join("")}</div>`
+      : emptyState(`${title} pending`, "No approved entries are in this archive section.");
+    return `${pageHeading(eyebrow, title, records.length)}${content}`;
+  }
+
+  function detailPage(type, id) {
+    const isEvidence = type === "evidence";
+    activeRoute = isEvidence ? "cases" : "dossiers";
+
+    if (isEvidence) {
+      const item = (archive.evidence || []).find(record => record.id === id);
+      if (!item) {
+        return `${pageHeading("Case records", "Evidence not found", null)}
+          ${emptyState("Record unavailable", "This evidence route does not match an approved archive entry.")}`;
+      }
+
+      const subjectLinks = (item.subjectIds || []).map(subjectId => {
+        const subject = archive.subjects.find(record => record.id === subjectId);
+        return subject ? `<a class="relation-link" href="#/dossier/${encodeURIComponent(subject.id)}">${escapeHtml(subject.name)}</a>` : "";
+      }).join("");
+
+      return `
+        ${pageHeading("Case record", item.title, null)}
+        <div class="detail-layout">
+          <div class="detail-media">${imageHtml(item.asset, item.title, "")}</div>
+          <article class="detail-body">
+            <span class="tag">${escapeHtml(item.kind)}</span>
+            <h1>${escapeHtml(item.title)}</h1>
+            <p>${escapeHtml(item.summary)}</p>
+            ${subjectLinks ? `<div class="relation-list" aria-label="Related subjects">${subjectLinks}</div>` : ""}
+          </article>
+        </div>
+      `;
+    }
+
+    const item = (archive.subjects || []).find(record => record.id === id);
+    if (!item) {
+      return `${pageHeading("Archive subjects", "Dossier not found", null)}
+        ${emptyState("Record unavailable", "This dossier route does not match an approved archive entry.")}`;
+    }
+
+    const evidenceLinks = (item.evidenceIds || []).map(evidenceId => {
+      const evidence = archive.evidence.find(record => record.id === evidenceId);
+      return evidence ? `<a class="relation-link" href="#/evidence/${encodeURIComponent(evidence.id)}">${escapeHtml(evidence.title)}</a>` : "";
+    }).join("");
+
+    const relatedLinks = (item.relatedIds || []).map(subjectId => {
+      const subject = archive.subjects.find(record => record.id === subjectId);
+      return subject ? `<a class="relation-link" href="#/dossier/${encodeURIComponent(subject.id)}">${escapeHtml(subject.name)}</a>` : "";
+    }).join("");
+
+    return `
+      ${pageHeading("Dossier", item.name, null)}
+      <div class="detail-layout">
+        <div class="detail-media">${imageHtml(item.portrait, item.name, "")}</div>
+        <article class="detail-body">
+          <span class="tag">${escapeHtml(item.kind)}</span>
+          <h1>${escapeHtml(item.name)}</h1>
+          <p>${escapeHtml(item.profile || item.summary)}</p>
+          ${evidenceLinks || relatedLinks ? `
+            <div class="relation-list" aria-label="Related records">
+              ${evidenceLinks}${relatedLinks}
+            </div>` : ""}
+        </article>
+      </div>
+    `;
+  }
+
+  function render() {
+    if (!archive) {
+      app.innerHTML = shellHtml(emptyState("Archive unavailable", "The local archive data could not be loaded."));
+      bindShell();
+      return;
+    }
+
+    const parts = routeParts();
+    syncRouteHistory();
+    syncTelegramBackButton();
+    activeRoute = "";
+    let content;
+
+    switch (parts[0]) {
+      case "home":
+        content = homePage();
+        break;
+      case "timeline":
+        content = timelinePage();
+        break;
+      case "dossiers":
+        content = dossiersPage();
+        break;
+      case "dossier":
+        content = detailPage("dossier", parts[1] || "");
+        break;
+      case "cases":
+        content = casesPage();
+        break;
+      case "evidence":
+        content = detailPage("evidence", parts[1] || "");
+        break;
+      case "connections":
+        content = genericListPage("connections", "Connections", "Relationship map", "connections");
+        break;
+      case "anomalies":
+        content = genericListPage("anomalies", "Anomalies", "Unresolved observations", "anomalies");
+        break;
+      case "locations":
+        content = genericListPage("locations", "Location Archive", "Geographic and spatial records", "locations");
+        break;
+      default:
+        content = `${pageHeading("Archive", "Section not found", null)}
+          ${emptyState("Unknown archive route", "Return to the archive from the navigation.")}`;
+    }
+
+    app.innerHTML = shellHtml(content);
+    bindShell();
+    bindImages();
+
+    const main = document.querySelector("#main-content");
+    if (main) main.focus({ preventScroll: true });
+  }
+
+  function bindShell() {
+    app.querySelectorAll("[data-route]").forEach(button => {
+      button.addEventListener("click", () => navigate(button.dataset.route));
+    });
+
+    app.querySelectorAll(".quick-link").forEach(link => {
+      link.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
+    });
+  }
+
+  function bindImages() {
+    app.querySelectorAll("img[data-fallback]").forEach(image => {
+      image.addEventListener("error", () => {
+        const fallback = document.createElement("div");
+        fallback.className = "image-fallback";
+        fallback.setAttribute("role", "img");
+        fallback.setAttribute("aria-label", `${image.alt || "Image"} unavailable`);
+        fallback.innerHTML = "<span>Image<br>unavailable</span>";
+        image.replaceWith(fallback);
+      }, { once: true });
+    });
+
+    app.querySelectorAll("img[data-fallback-label]").forEach(image => {
+      image.addEventListener("error", () => {
+        const fallback = document.createElement("span");
+        fallback.className = "brand-mark";
+        fallback.setAttribute("aria-hidden", "true");
+        fallback.style.display = "grid";
+        fallback.style.placeItems = "center";
+        fallback.style.fontSize = "0.7rem";
+        fallback.textContent = image.dataset.fallbackLabel;
+        image.replaceWith(fallback);
+      }, { once: true });
+    });
+  }
+
+  async function loadArchive() {
+    try {
+      const response = await fetch("data/archive.json", { cache: "no-store" });
+      if (!response.ok) throw new Error(`Archive data returned HTTP ${response.status}`);
+      archive = await response.json();
+    } catch (error) {
+      loadError = "Could not load the local archive data.";
+      console.error(error);
+    }
+    render();
+  }
+
+  window.addEventListener("hashchange", render);
+  setupTelegram();
+  loadArchive();
+})();

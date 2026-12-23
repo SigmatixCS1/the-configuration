@@ -1,0 +1,53 @@
+# Phase 2 Implementation Summary
+
+## Completed
+
+- Built a framework-free, static application shell.
+- Added mobile-first responsive navigation and desktop navigation.
+- Added the following routes:
+  - `#/timeline`
+  - `#/dossiers`
+  - `#/dossier/<subject-id>`
+  - `#/cases`
+  - `#/evidence/<evidence-id>`
+  - `#/connections`
+  - `#/anomalies`
+  - `#/locations`
+- Added local JSON-backed records for Cameron Lindell, Moth, Sebastian Solenne, Radiant Path, the Alderline incident, and approved evidence `EV-RM11-E001`.
+- Added direct evidence-to-subject relationship rendering.
+- Added missing-record, missing-image, and unavailable-data fallbacks.
+- Added Telegram Mini App initialization where the Telegram WebApp API is present.
+- Preserved original artwork without resizing or overwriting source files.
+
+## Data boundary
+
+The subject and incident records contain only names supported by the existing project direction and asset catalog, plus explicitly neutral `Data pending` descriptions. No unsupported canon was invented.
+
+## Validation
+
+Validation includes:
+
+- Manifest path, size, and SHA-256 verification.
+- JSON parsing and local data reference checks.
+- Static HTTP response checks for HTML, CSS, JavaScript, JSON, and artwork.
+- JavaScript syntax validation.
+- Microsoft Edge headless rendering at 390 x 844 for dossiers, evidence detail, and dossier detail routes.
+- Microsoft Edge headless rendering at 1440 x 900 for the case-files route.
+- Direct-route, missing-data, missing-artwork, and subject/evidence relationship rendering reviewed from screenshots.
+
+### Test results
+
+- Pass: all 3 source assets match manifest paths, sizes, and SHA-256 hashes.
+- Pass: `archive.json` parses and all subject/evidence cross-references resolve.
+- Pass: JavaScript passes `node --check`.
+- Pass: HTML, CSS, JavaScript, JSON, PNG, and WebP endpoints return HTTP 200.
+- Pass: Edge rendered mobile dossier, evidence, and Sebastian dossier views without layout overflow.
+- Pass: Edge rendered the desktop case-files view with the fixed desktop navigation.
+- Pass: missing portraits display the "Image unavailable" fallback.
+
+## Outstanding issues
+
+- Canonical narrative details have not been approved or supplied for Cameron Lindell, Moth, Sebastian Solenne, Radiant Path, or the Alderline incident.
+- Timeline, connection, anomaly, and location records are intentionally empty.
+- Telegram behavior requires loading inside a real Telegram Mini App context for full live verification.
+- Browser compatibility must receive final visual verification in the installed target browsers.

@@ -1,0 +1,80 @@
+{
+  "archive": {
+    "title": "The Configuration",
+    "investigator": "Cameron Lindell",
+    "status": "Archive active"
+  },
+  "subjects": [
+    {
+      "id": "SUBJECT-CAMERON-LINDELL",
+      "name": "Cameron Lindell",
+      "kind": "person",
+      "summary": "Digital investigator and archive custodian.",
+      "profile": "Data pending.",
+      "portrait": null,
+      "status": "Pending canonical detail",
+      "evidenceIds": [],
+      "relatedIds": []
+    },
+    {
+      "id": "SUBJECT-MOTH",
+      "name": "Moth",
+      "kind": "person",
+      "summary": "Subject record awaiting approved investigation detail.",
+      "profile": "Data pending.",
+      "portrait": null,
+      "status": "Pending canonical detail",
+      "evidenceIds": [],
+      "relatedIds": []
+    },
+    {
+      "id": "SUBJECT-SEBASTIAN-SOLENNE",
+      "name": "Sebastian Solenne",
+      "kind": "person",
+      "summary": "Subject associated with the approved archive artwork.",
+      "profile": "Data pending.",
+      "portrait": "assets/characters/sebastian-solenne.png",
+      "status": "Pending canonical detail",
+      "evidenceIds": ["EV-RM11-E001"],
+      "relatedIds": []
+    },
+    {
+      "id": "ORG-RADIANT-PATH",
+      "name": "Radiant Path",
+      "kind": "organization",
+      "summary": "Organization record awaiting approved investigation detail.",
+      "profile": "Data pending.",
+      "portrait": null,
+      "status": "Pending canonical detail",
+      "evidenceIds": [],
+      "relatedIds": []
+    },
+    {
+      "id": "INC-ALDERLINE",
+      "name": "The Alderline Incident",
+      "kind": "incident",
+      "summary": "Incident record awaiting approved investigation detail.",
+      "profile": "Data pending.",
+      "portrait": null,
+      "status": "Pending canonical detail",
+      "evidenceIds": [],
+      "relatedIds": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-RM11-E001",
+      "title": "After the Circle",
+      "kind": "Image evidence",
+      "asset": "assets/evidence/rm11-e001-after-the-circle.webp",
+      "summary": "Approved evidence asset RM11-E001.",
+      "capturedAt": null,
+      "subjectIds": ["SUBJECT-SEBASTIAN-SOLENNE"],
+      "incidentIds": []
+    }
+  ],
+  "timeline": [],
+  "connections": [],
+  "anomalies": [],
+  "locations": []
+}

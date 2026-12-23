@@ -1,0 +1,10 @@
+.env
+.env.*
+*.code-workspace
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+*.py[cod]
