@@ -66,6 +66,9 @@ for relative_path in re.findall(r'(?:src|href)="([^"]+)"', html):
         errors.append(f"index.html: missing relative reference {relative_path}")
 
 app_js = (ROOT / "js/app.js").read_text(encoding="utf-8")
+if "https://telegram.org/js/telegram-web-app.js" not in html:
+    errors.append("index.html: Telegram WebApp bridge script is missing")
+
 required_routes = [
     '"timeline"',
     '"dossiers"',
@@ -86,6 +89,7 @@ required_telegram_hooks = [
     "BackButton",
     "themeChanged",
     "viewportChanged",
+    "tgWebApp[A-Za-z0-9_]*=",
 ]
 for hook in required_telegram_hooks:
     if hook not in app_js:

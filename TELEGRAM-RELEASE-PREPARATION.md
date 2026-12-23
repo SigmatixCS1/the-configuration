@@ -44,6 +44,7 @@ If GitHub Pages uses a repository subpath, keep all relative URLs as shown. Do n
 
 The shell initializes the Telegram WebApp API when `window.Telegram.WebApp` is available. It performs:
 
+- Loads Telegram's official `telegram-web-app.js` bridge before the application bundle.
 - `ready()`
 - `expand()`
 - Telegram theme parameter mapping
@@ -52,8 +53,11 @@ The shell initializes the Telegram WebApp API when `window.Telegram.WebApp` is a
 - `BackButton.show()` and `BackButton.hide()` according to the active route
 - Native BackButton navigation back through the in-app route stack
 - Standalone browser fallback behavior with no Telegram-specific dependency
+- Ignores `tgWebApp*` launch metadata in the hash when choosing an archive route, defaulting to Home if no archive route is present
 
 Telegram should supply theme parameters and the viewport API. The implementation also uses the Telegram theme background and text values only when valid.
+
+The Investigation Timeline is wired and renders its empty state. Its JSON list remains empty until approved chronology entries are supplied.
 
 ## BotFather preparation
 
