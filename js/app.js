@@ -35,9 +35,17 @@
   }
 
   function routeParts() {
-    const hash = window.location.hash.replace(/^#\/?/, "");
-    if (!hash) return ["home"];
-    return hash.split("/").map(decodeURIComponent);
+    const hash = window.location.hash.slice(1);
+    if (!hash || hash === "/") return ["home"];
+
+    const route = hash
+      .replace(/^\/+/, "")
+      .replace(/[?&]tgWebApp[A-Za-z0-9_]*=[^&]*/gi, "")
+      .replace(/[?&]+$/, "")
+      .replace(/^\/+|\/+$/g, "");
+
+    if (!route || /^tgWebApp[A-Za-z0-9_]*=/i.test(route)) return ["home"];
+    return route.split("/").map(decodeURIComponent);
   }
 
   function navigate(route) {
