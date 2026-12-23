@@ -2,6 +2,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,7 +61,8 @@ html = (ROOT / "index.html").read_text(encoding="utf-8")
 for relative_path in re.findall(r'(?:src|href)="([^"]+)"', html):
     if relative_path.startswith(("http://", "https://", "#", "mailto:", "tel:")):
         continue
-    if not (ROOT / relative_path).is_file():
+    local_path = urlsplit(relative_path).path
+    if local_path and not (ROOT / local_path).is_file():
         errors.append(f"index.html: missing relative reference {relative_path}")
 
 app_js = (ROOT / "js/app.js").read_text(encoding="utf-8")
