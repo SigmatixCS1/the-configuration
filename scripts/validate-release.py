@@ -42,6 +42,16 @@ if archive:
         portrait = record.get("portrait")
         if portrait and not (ROOT / portrait).is_file():
             errors.append(f"{record['id']}: missing portrait {portrait}")
+        founder_id = record.get("founderId")
+        if founder_id and founder_id not in subjects:
+            errors.append(f"{record['id']}: unknown founder {founder_id}")
+        for related_id in record.get("relatedIds", []):
+            if related_id not in subjects:
+                errors.append(f"{record['id']}: unknown related subject {related_id}")
+        for related_record in record.get("relatedRecords", []):
+            related_id = related_record.get("id") if isinstance(related_record, dict) else None
+            if related_id and related_id not in subjects:
+                errors.append(f"{record['id']}: unknown related record {related_id}")
         for evidence_id in record.get("evidenceIds", []):
             if evidence_id not in evidence:
                 errors.append(f"{record['id']}: unknown evidence {evidence_id}")

@@ -2,20 +2,15 @@
 
 ## Hosting decision
 
-Use GitHub Pages for the first controlled release. The application is a static site with local JSON and assets, so it does not require an application server. GitHub Pages provides HTTPS, which is mandatory for Telegram Mini Apps.
+Continue using GitHub Pages for the controlled release. The application is a static site with local JSON and assets, so it does not require an application server. GitHub Pages provides HTTPS, which is mandatory for Telegram Mini Apps.
 
-Repository organization:
+Current deployment:
 
-1. Use a dedicated public or private repository according to the creator's approved hosting plan.
-2. Enable GitHub Pages for the repository.
-3. Choose the branch and root directory that contain `index.html`.
-4. Use a repository GitHub Pages URL:
-   `https://<github-owner>.github.io/<repository-name>/`
-5. Alternatively, use an approved custom domain:
-   `https://<approved-domain>/`
-6. Do not assign or alter a custom domain until the creator approves it.
+- Repository: `https://github.com/SigmatixCS1/the-configuration`
+- Deployment branch: `main`
+- HTTPS URL: `https://sigmatixcs1.github.io/the-configuration/`
 
-Deployment must remain paused until the creator approves a repository and public URL.
+Do not push or publish the Phase 4 changes until the creator approves them. Do not change the existing Pages configuration, custom domain, or BotFather settings as part of this work.
 
 ## Relative paths and direct routes
 
@@ -37,6 +32,14 @@ For the approved evidence route:
 For the approved Sebastian dossier route:
 
 `https://<approved-deployment-url>/#/dossier/SUBJECT-SEBASTIAN-SOLENNE`
+
+For the Radiant Path organization dossier:
+
+`https://<approved-deployment-url>/#/dossier/ORG-RADIANT-PATH`
+
+For The Hex Collective organization dossier:
+
+`https://<approved-deployment-url>/#/dossier/ORG-HEX-COLLECTIVE`
 
 If GitHub Pages uses a repository subpath, keep all relative URLs as shown. Do not add a leading `/` to asset or data paths.
 
@@ -103,6 +106,8 @@ If a bot or webhook is later required:
 - Confirm BackButton returns to the previous in-app route.
 - Confirm direct `#/evidence/EV-RM11-E001` opens evidence.
 - Confirm direct `#/dossier/SUBJECT-SEBASTIAN-SOLENNE` opens the dossier.
+- Confirm direct `#/dossier/ORG-RADIANT-PATH` opens the organization dossier.
+- Confirm direct `#/dossier/ORG-HEX-COLLECTIVE` opens The Hex Collective dossier.
 - Confirm asset images load.
 - Confirm missing portrait fallback renders correctly.
 - Confirm safe-area spacing around top and bottom navigation.
@@ -145,21 +150,14 @@ If a bot or webhook is later required:
 
 ### Outstanding issues
 
-- No HTTPS deployment URL currently exists.
-- BotFather configuration cannot be completed until the URL exists.
-- Canonical data for Cameron Lindell, Moth, Sebastian Solenne, Radiant Path, and the Alderline incident remains pending.
+- Phase 4 changes have not been pushed; creator approval is required before deployment.
+- Canonical data for Cameron Lindell, Moth, Sebastian Solenne, and the Alderline incident remains pending. Radiant Path contains only the approved Phase 4 details.
 - Timeline, connections, anomalies, and locations remain intentionally empty.
-- Telegram mobile and desktop behavior requires live testing inside Telegram.
+- Telegram mobile and desktop behavior requires final testing inside the Telegram clients.
 
 ### Exact next steps
 
-1. Creator approves GitHub Pages hosting and target repository.
-2. Creator approves repository URL `https://github.com/SigmatixCS1/the-configuration`.
-3. Create the public repository and push the local `main` branch.
-4. Enable GitHub Pages with **GitHub Actions** as the source.
-5. Record the generated public HTTPS URL.
-6. Creator approves the Telegram bot target.
-7. Configure BotFather with the approved HTTPS URL.
-8. Run the mobile and desktop Telegram checklists.
-9. Review evidence and dossier deep links.
-10. Return the live release for creator review before broader distribution.
+1. Creator reviews the local Phase 4 changes.
+2. Wait for explicit approval before pushing to `main`.
+3. After approval, allow the existing GitHub Pages workflow to deploy and verify the live dossiers.
+4. Perform final mobile and desktop testing inside Telegram; do not change BotFather settings for this release.

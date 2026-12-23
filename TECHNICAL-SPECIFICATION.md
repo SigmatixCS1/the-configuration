@@ -115,11 +115,20 @@ The Phase 2 static application foundation currently provides:
 - Telegram Mini App initialization through `window.Telegram.WebApp` when available.
 - Graceful text and image fallbacks for unresolved or missing data.
 
-Canonical narrative details must remain unpopulated until the creative director supplies approved information.
+Unapproved narrative details must remain unpopulated. Radiant Path's approved information is limited to the details supplied for Phase 4.
+
+## Phase 4 — Dossier presentation and organization records
+
+- Character and organization records share the same dossier listing and detail renderer.
+- Dossiers support classification, role, founder, location, member count, status, and related references where supplied.
+- Narrative descriptions and personal notes remain in `data/archive.json`; notes use a native expandable disclosure and unresolved related references are not links.
+- Detail artwork preserves source proportions; compact dossier thumbnails use a contained landscape frame.
+- The default archive palette is phosphor green, terminal green, archive black, magenta, and cyan. Notes, metadata, and headings define JetBrains Mono, IBM Plex Mono, and Share Tech Mono font stacks with local monospace fallbacks.
+- Telegram theme and viewport integration, native BackButton history, hash routes, and standalone browser support remain in place.
 
 ## Phase 3 release-preparation status
 
-GitHub Pages is the appropriate first controlled HTTPS hosting method because the application is a static site. No repository, branch, Pages domain, bot, or Telegram Mini App has been configured or published.
+GitHub Pages hosts the static application at `https://sigmatixcs1.github.io/the-configuration/` from the dedicated `SigmatixCS1/the-configuration` repository's `main` branch. Phase 4 changes remain local until the creator approves pushing and publishing them.
 
 The implementation supports:
 

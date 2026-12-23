@@ -50,16 +50,41 @@
       "portrait": "assets/characters/sebastian-solenne.png",
       "status": "Pending canonical detail",
       "evidenceIds": ["EV-RM11-E001"],
-      "relatedIds": []
+      "relatedIds": ["ORG-RADIANT-PATH"]
     },
     {
       "id": "ORG-RADIANT-PATH",
       "name": "Radiant Path",
       "kind": "organization",
-      "summary": "Organization record awaiting approved investigation detail.",
-      "profile": "Data pending.",
-      "portrait": null,
-      "status": "Pending canonical detail",
+      "classification": "Spiritual wellness organization",
+      "summary": "Spiritual wellness organization founded by Sebastian Solenne.",
+      "profile": "A prominent spiritual wellness organization founded by Sebastian Solenne, offering meditation, personal development, integration circles and community gatherings. Its growing popularity warrants further investigation following the Integration Circle incident.",
+      "founderId": "SUBJECT-SEBASTIAN-SOLENNE",
+      "location": "The Glassward",
+      "portrait": "assets/organizations/radiant-path.png",
+      "status": "Under investigation",
+      "evidenceIds": [],
+      "relatedIds": ["SUBJECT-SEBASTIAN-SOLENNE"]
+    },
+    {
+      "id": "ORG-HEX-COLLECTIVE",
+      "name": "The Hex Collective",
+      "kind": "organization",
+      "classification": "Independent collective",
+      "summary": "An independent group of technomancers specializing in the intersection of computational architecture, ritual magic and digital information.",
+      "description": "An independent group of technomancers specializing in the intersection of computational architecture, ritual magic and digital information.\n\nThe collective employs collaborative spellcasting to construct, modify and compile software through a process referred to as Arcane Source Transmutation. Resulting digital constructs are stored within their privately maintained Hex Repository.",
+      "personalNotes": "Five exceptionally talented individuals with questionable priorities.\n\nThey've apparently dedicated several months to recreating a video game through computational sorcery. Nevertheless, their understanding of digital anomalies exceeds that of most institutional specialists I've encountered.\n\nReliable when sufficiently interested. Getting their attention is another matter entirely.",
+      "members": 5,
+      "base": "Old Lantern District",
+      "specialization": "Technomancy",
+      "discipline": "Arcane Source Transmutation",
+      "disposition": "Cooperative contacts",
+      "portrait": "assets/organizations/hex-collective.png",
+      "relatedRecords": [
+        { "name": "Hex Repository" },
+        { "name": "Arcane Source Transmutation" },
+        { "name": "Old Lantern District" }
+      ],
       "evidenceIds": [],
       "relatedIds": []
     },

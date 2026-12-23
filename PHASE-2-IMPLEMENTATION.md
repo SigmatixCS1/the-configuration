@@ -21,7 +21,15 @@
 
 ## Data boundary
 
-The subject and incident records contain only names supported by the existing project direction and asset catalog, plus explicitly neutral `Data pending` descriptions. No unsupported canon was invented.
+Character and incident records without approved descriptions retain their existing `Data pending` content. Radiant Path uses only the organization description, classification, founder, location, and investigation status supplied for Phase 4. No additional canon was inferred.
+
+## Phase 4 dossier presentation
+
+- Character and organization records share compact landscape thumbnails and a common detail layout.
+- Dossier details include metadata, expandable notes, linked and pending references, and a return-to-dossiers control.
+- The Radiant Path organization image is cataloged in `asset-manifest.json` and `ASSET-INVENTORY.md`.
+- The Hex Collective uses the same dossier renderer, with separate Cameron notes and explicit pending reference labels.
+- The default archive colors and requested font stacks are defined in `css/styles.css`, with local monospace fallbacks.
 
 ## Validation
 
@@ -37,8 +45,8 @@ Validation includes:
 
 ### Test results
 
-- Pass: all 3 source assets match manifest paths, sizes, and SHA-256 hashes.
-- Pass: `archive.json` parses and all subject/evidence cross-references resolve.
+- Pass: all 8 source assets match manifest paths, sizes, and SHA-256 hashes.
+- Pass: `archive.json` parses and all subject, founder, related-record, and evidence references resolve.
 - Pass: JavaScript passes `node --check`.
 - Pass: HTML, CSS, JavaScript, JSON, PNG, and WebP endpoints return HTTP 200.
 - Pass: Edge rendered mobile dossier, evidence, and Sebastian dossier views without layout overflow.
@@ -47,7 +55,7 @@ Validation includes:
 
 ## Outstanding issues
 
-- Canonical narrative details have not been approved or supplied for Cameron Lindell, Moth, Sebastian Solenne, Radiant Path, or the Alderline incident.
+- Canonical narrative details have not been approved or supplied for Cameron Lindell, Moth, Sebastian Solenne, or the Alderline incident.
 - Timeline, connection, anomaly, and location records are intentionally empty.
 - Telegram behavior requires loading inside a real Telegram Mini App context for full live verification.
 - Browser compatibility must receive final visual verification in the installed target browsers.

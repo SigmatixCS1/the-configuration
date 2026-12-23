@@ -56,6 +56,28 @@
       "usage": ["subject-profile", "character-reference"]
     },
     {
+      "id": "ORG-001",
+      "path": "assets/organizations/radiant-path.png",
+      "category": "organization",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3341085,
+      "sha256": "3B67BEBD6B6606241485AD5E2222B154FF7656CD06D547E5DCA603DDB05BCDC4",
+      "usage": ["organization-dossier", "dossier-list"]
+    },
+    {
+      "id": "ORG-002",
+      "path": "assets/organizations/hex-collective.png",
+      "category": "organization",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3175220,
+      "sha256": "7F9CAFCA36A81EE3E75DDE74749F4C619DF6B2FA0AB78321589DC9067D0D3608",
+      "usage": ["organization-dossier", "dossier-list"]
+    },
+    {
       "id": "EV-RM11-E001",
       "path": "assets/evidence/rm11-e001-after-the-circle.webp",
       "category": "evidence",

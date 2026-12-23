@@ -95,11 +95,11 @@
       document.documentElement.style.setProperty(name, fallback);
     };
 
-    setThemeColor("--tg-bg-color", theme.bg_color, "#090d12");
-    setThemeColor("--tg-text-color", theme.text_color, "#edf7f6");
-    setThemeColor("--tg-button-color", theme.button_color, "#66d9de");
-    setThemeColor("--tg-header-color", theme.header_bg_color, "#090d12");
-    setThemeColor("--tg-muted-color", theme.hint_color, "#98a9ad");
+    setThemeColor("--tg-bg-color", theme.bg_color, "#090F0C");
+    setThemeColor("--tg-text-color", theme.text_color, "#A1F58D");
+    setThemeColor("--tg-button-color", theme.button_color, "#56B8D0");
+    setThemeColor("--tg-header-color", theme.header_bg_color, "#090F0C");
+    setThemeColor("--tg-muted-color", theme.hint_color, "#8A9B8E");
 
     document.documentElement.style.setProperty(
       "--tg-viewport-height",
@@ -108,7 +108,7 @@
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme.header_bg_color || "#090d12");
+      metaTheme.setAttribute("content", theme.header_bg_color || "#090F0C");
     }
   }
 
@@ -169,13 +169,13 @@
     `;
   }
 
-  function fallbackImage(label) {
+  function fallbackImage(label, className = "") {
     const safe = escapeHtml(label || "Image unavailable");
-    return `<div class="image-fallback" role="img" aria-label="${safe}"><span>Image<br>unavailable</span></div>`;
+    return `<div class="image-fallback ${escapeHtml(className)}" role="img" aria-label="${safe}"><span>Image<br>unavailable</span></div>`;
   }
 
   function imageHtml(path, alt, className) {
-    if (!path) return fallbackImage(alt);
+    if (!path) return fallbackImage(alt, className);
     return `<img class="${escapeHtml(className)}" src="${escapeHtml(path)}" alt="${escapeHtml(alt)}" loading="lazy" data-fallback="true">`;
   }
 
@@ -259,16 +259,16 @@
     `;
   }
 
-  function subjectCard(item) {
+  function dossierCard(item) {
     return `
-      <article class="card">
+      <article class="card dossier-card">
         <a class="card-button" href="#/dossier/${encodeURIComponent(item.id)}">
-          ${imageHtml(item.portrait, item.name, "card-image")}
+          ${imageHtml(item.portrait, item.name, "card-image dossier-thumb")}
           <div class="card-copy">
-            <span class="tag">${escapeHtml(item.kind)}</span>
+            <span class="tag">${escapeHtml(item.classification || item.kind)}</span>
             <h3>${escapeHtml(item.name)}</h3>
             ${item.role ? `<p class="record-role">${escapeHtml(item.role)}</p>` : ""}
-            <p>${escapeHtml(item.summary)}</p>
+            <p>${escapeHtml(item.summary || "Data pending.")}</p>
           </div>
         </a>
       </article>
@@ -292,9 +292,9 @@
     activeRoute = "dossiers";
     const subjects = archive.subjects || [];
     const content = subjects.length
-      ? `<div class="card-grid">${subjects.map(subjectCard).join("")}</div>`
+      ? `<div class="card-grid">${subjects.map(dossierCard).join("")}</div>`
       : emptyState("No dossiers available", "Future character and organization records will appear here.");
-    return `${pageHeading("Archive subjects", "Character Dossiers", subjects.length)}${content}`;
+    return `${pageHeading("Archive records", "Investigation Dossiers", subjects.length)}${content}`;
   }
 
   function casesPage() {
@@ -323,6 +323,101 @@
           </article>`).join("")}</div>`
       : emptyState(`${title} pending`, "No approved entries are in this archive section.");
     return `${pageHeading(eyebrow, title, records.length)}${content}`;
+  }
+
+  function dossierMetadataHtml(item) {
+    const founder = item.founderId
+      ? archive.subjects.find(record => record.id === item.founderId)
+      : null;
+    const metadata = [
+      { label: "Classification", value: item.classification || item.kind },
+      item.role ? { label: "Role", value: item.role } : null,
+      item.members != null ? { label: "Members", value: item.members } : null,
+      founder ? {
+        label: "Founder",
+        value: `<a href="#/dossier/${encodeURIComponent(founder.id)}">${escapeHtml(founder.name)}</a>`
+      } : null,
+      item.base ? { label: "Base", value: item.base } : null,
+      item.specialization ? { label: "Specialization", value: item.specialization } : null,
+      item.discipline ? { label: "Discipline", value: item.discipline } : null,
+      item.disposition ? { label: "Disposition", value: item.disposition } : null,
+      item.location ? { label: "Location", value: item.location } : null,
+      item.status ? { label: "Status", value: item.status } : null
+    ].filter(Boolean);
+
+    return `
+      <dl class="dossier-metadata">
+        ${metadata.map(({ label, value }) => `
+          <div class="dossier-metadata__row">
+            <dt>${escapeHtml(label)}</dt>
+            <dd>${label === "Founder" ? value : escapeHtml(value)}</dd>
+          </div>
+        `).join("")}
+      </dl>
+    `;
+  }
+
+  function dossierFieldNotesHtml(item) {
+    const hasPersonalNotes = Boolean(item.personalNotes);
+    const notes = hasPersonalNotes ? item.personalNotes : item.profile || "Data pending.";
+    const heading = hasPersonalNotes ? "Cameron's personal notes" : "Investigative field notes";
+
+    return `
+      <details class="field-notes">
+        <summary>${escapeHtml(heading)}</summary>
+        <p>${escapeHtml(notes)}</p>
+      </details>
+    `;
+  }
+
+  function dossierRelatedLinksHtml(item) {
+    const evidenceLinks = (item.evidenceIds || []).map(evidenceId => {
+      const evidence = archive.evidence.find(record => record.id === evidenceId);
+      return evidence
+        ? `<a class="relation-link" href="#/evidence/${encodeURIComponent(evidence.id)}">${escapeHtml(evidence.title)}</a>`
+        : "";
+    }).join("");
+    const relatedIds = [...new Set(item.relatedIds || [])]
+      .filter(subjectId => subjectId !== item.founderId);
+    const relatedLinks = relatedIds.map(subjectId => {
+      const subject = archive.subjects.find(record => record.id === subjectId);
+      return subject
+        ? `<a class="relation-link" href="#/dossier/${encodeURIComponent(subject.id)}">${escapeHtml(subject.name)}</a>`
+        : "";
+    }).join("");
+    const relatedRecords = (item.relatedRecords || []).map(record => {
+      const name = typeof record === "string" ? record : record.name;
+      const target = record.id
+        ? archive.subjects.find(subject => subject.id === record.id)
+        : null;
+
+      return target
+        ? `<a class="relation-link" href="#/dossier/${encodeURIComponent(target.id)}">${escapeHtml(name)}</a>`
+        : `<span class="relation-link relation-link--pending" aria-label="${escapeHtml(name)} pending reference">${escapeHtml(name)}<small>Pending reference</small></span>`;
+    }).join("");
+    const links = `${evidenceLinks}${relatedLinks}${relatedRecords}`;
+
+    return links
+      ? `<div class="relation-list" aria-label="Related records and evidence">${links}</div>`
+      : "";
+  }
+
+  function dossierDetail(item) {
+    return `
+      <a class="detail-back" href="#/dossiers">Back to dossiers</a>
+      <div class="detail-layout dossier-layout">
+        <div class="detail-media dossier-media">${imageHtml(item.portrait, item.name, "")}</div>
+        <article class="detail-body">
+          <span class="tag">${escapeHtml(item.classification || item.kind)}</span>
+          <p class="eyebrow">Dossier record</p>
+          <h1>${escapeHtml(item.name)}</h1>
+          ${dossierMetadataHtml(item)}
+          ${item.description ? `<p class="dossier-description">${escapeHtml(item.description)}</p>` : ""}
+          ${dossierFieldNotesHtml(item)}
+          ${dossierRelatedLinksHtml(item)}
+        </article>
+      </div>
+    `;
   }
 
   function detailPage(type, id) {
@@ -361,32 +456,7 @@
         ${emptyState("Record unavailable", "This dossier route does not match an approved archive entry.")}`;
     }
 
-    const evidenceLinks = (item.evidenceIds || []).map(evidenceId => {
-      const evidence = archive.evidence.find(record => record.id === evidenceId);
-      return evidence ? `<a class="relation-link" href="#/evidence/${encodeURIComponent(evidence.id)}">${escapeHtml(evidence.title)}</a>` : "";
-    }).join("");
-
-    const relatedLinks = (item.relatedIds || []).map(subjectId => {
-      const subject = archive.subjects.find(record => record.id === subjectId);
-      return subject ? `<a class="relation-link" href="#/dossier/${encodeURIComponent(subject.id)}">${escapeHtml(subject.name)}</a>` : "";
-    }).join("");
-
-    return `
-      ${pageHeading("Dossier", item.name, null)}
-      <div class="detail-layout">
-        <div class="detail-media">${imageHtml(item.portrait, item.name, "")}</div>
-        <article class="detail-body">
-          <span class="tag">${escapeHtml(item.kind)}</span>
-          <h1>${escapeHtml(item.name)}</h1>
-          ${item.role ? `<p class="record-role">Role: ${escapeHtml(item.role)}</p>` : ""}
-          <p>${escapeHtml(item.profile || item.summary)}</p>
-          ${evidenceLinks || relatedLinks ? `
-            <div class="relation-list" aria-label="Related records">
-              ${evidenceLinks}${relatedLinks}
-            </div>` : ""}
-        </article>
-      </div>
-    `;
+    return dossierDetail(item);
   }
 
   function render() {
@@ -459,7 +529,7 @@
     app.querySelectorAll("img[data-fallback]").forEach(image => {
       image.addEventListener("error", () => {
         const fallback = document.createElement("div");
-        fallback.className = "image-fallback";
+        fallback.className = `image-fallback${image.classList.contains("dossier-thumb") ? " dossier-thumb" : ""}`;
         fallback.setAttribute("role", "img");
         fallback.setAttribute("aria-label", `${image.alt || "Image"} unavailable`);
         fallback.innerHTML = "<span>Image<br>unavailable</span>";
