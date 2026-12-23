@@ -56,6 +56,28 @@
       "usage": ["subject-profile", "character-reference"]
     },
     {
+      "id": "CHAR-005",
+      "path": "assets/characters/maddox-bentley.png",
+      "category": "character",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2531746,
+      "sha256": "A0A244B938C84FA0CDD26825FEEA76293C588EF15A6F345639D276EF50329634",
+      "usage": ["subject-profile", "character-reference"]
+    },
+    {
+      "id": "CHAR-006",
+      "path": "assets/characters/kaiden-mateo.png",
+      "category": "character",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2517020,
+      "sha256": "188253800DC7A1C4FF638C996A67E1957119B9408D89235D99D18F6DCEE56B73",
+      "usage": ["subject-profile", "character-reference"]
+    },
+    {
       "id": "ORG-001",
       "path": "assets/organizations/radiant-path.png",
       "category": "organization",

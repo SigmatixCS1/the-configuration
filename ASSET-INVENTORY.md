@@ -2,7 +2,7 @@
 
 ## Summary
 
-The current asset library contains one branding image, four character portraits, two organization images, and one evidence image. All paths are relative to the repository root.
+The current asset library contains one branding image, six character portraits, two organization images, and one evidence image. All paths are relative to the repository root.
 
 ## Inventory
 
@@ -13,6 +13,8 @@ The current asset library contains one branding image, four character portraits,
 | CHAR-002 | `assets/characters/cameron-lindell.png` | Character portrait | PNG | 1536 x 1024 | 2,736,050 bytes | `C53381471A0B1272ABF1C7745E9071B55C4D9EE3D330EFF038135A8ABADCFDA3` |
 | CHAR-003 | `assets/characters/quentin-monroe.png` | Character portrait | PNG | 1536 x 1024 | 2,830,302 bytes | `6C6C2FC128B0ED6F107B88018645139D6173EA150978D0049A71AB3D173406F3` |
 | CHAR-004 | `assets/characters/moth.png` | Character portrait | PNG | 1536 x 1024 | 2,999,629 bytes | `F71090C9C4BE35B82340CB4C57D28ECAE85DCD43D4C35713767C6FA8044DB57E` |
+| CHAR-005 | `assets/characters/maddox-bentley.png` | Character portrait | PNG | 1536 x 1024 | 2,531,746 bytes | `A0A244B938C84FA0CDD26825FEEA76293C588EF15A6F345639D276EF50329634` |
+| CHAR-006 | `assets/characters/kaiden-mateo.png` | Character portrait | PNG | 1536 x 1024 | 2,517,020 bytes | `188253800DC7A1C4FF638C996A67E1957119B9408D89235D99D18F6DCEE56B73` |
 | ORG-001 | `assets/organizations/radiant-path.png` | Organization artwork | PNG | 1536 x 1024 | 3,341,085 bytes | `3B67BEBD6B6606241485AD5E2222B154FF7656CD06D547E5DCA603DDB05BCDC4` |
 | ORG-002 | `assets/organizations/hex-collective.png` | Organization artwork | PNG | 1536 x 1024 | 3,175,220 bytes | `7F9CAFCA36A81EE3E75DDE74749F4C619DF6B2FA0AB78321589DC9067D0D3608` |
 | EV-RM11-E001 | `assets/evidence/rm11-e001-after-the-circle.webp` | Evidence / scene | WebP | 1536 x 1024 | 231,006 bytes | `902566D8C531CB5D7FB08E6DB90C4BDCDB7AE144B15C139CA675E0FE2BA3CC12` |
@@ -24,6 +26,8 @@ The current asset library contains one branding image, four character portraits,
 - `CHAR-002`: Cameron Lindell dossier portrait.
 - `CHAR-003`: Quentin Monroe dossier portrait.
 - `CHAR-004`: Moth dossier portrait.
+- `CHAR-005`: Maddox Bentley dossier portrait.
+- `CHAR-006`: Kaiden Mateo dossier portrait.
 - `ORG-001`: Radiant Path organization dossier artwork.
 - `ORG-002`: The Hex Collective organization dossier artwork.
 - `EV-RM11-E001`: first evidence item for Room 11, retaining the supplied `RM11-E001` identifier.

@@ -29,7 +29,7 @@ The application is an investigative narrative interface built as a static, respo
 
 ### Phase 2 — Investigative data
 
-- Create JSON records for Cameron, Moth, Sebastian, Radiant Path, and the Alderline incident.
+- Create JSON records for approved characters and organizations without adding unestablished incidents.
 - Use stable identifiers and explicit relationships.
 - Keep narrative copy separate from presentation code.
 
@@ -108,14 +108,14 @@ Before Phase 1 is considered complete:
 
 The Phase 2 static application foundation currently provides:
 
-- Hash-based routes for all six established archive sections.
+- Hash-based routes for all established archive sections, including Timeline, Character Dossiers, Organizations, Case Files, Connections, Anomalies, and Location Archive.
 - A mobile-first bottom navigation and desktop top navigation.
 - Local JSON records for the named subjects, organization, incident, and one approved evidence item.
 - Direct dossier and evidence routes.
 - Telegram Mini App initialization through `window.Telegram.WebApp` when available.
 - Graceful text and image fallbacks for unresolved or missing data.
 
-Unapproved narrative details must remain unpopulated. Radiant Path's approved information is limited to the details supplied for Phase 4.
+Unapproved narrative details must remain unpopulated. Supplied Phase 4 character and organization content is stored only in `data/archive.json`.
 
 ## Phase 4 — Dossier presentation and organization records
 
@@ -125,6 +125,15 @@ Unapproved narrative details must remain unpopulated. Radiant Path's approved in
 - Detail artwork preserves source proportions; compact dossier thumbnails use a contained landscape frame.
 - The default archive palette is phosphor green, terminal green, archive black, magenta, and cyan. Notes, metadata, and headings define JetBrains Mono, IBM Plex Mono, and Share Tech Mono font stacks with local monospace fallbacks.
 - Telegram theme and viewport integration, native BackButton history, hash routes, and standalone browser support remain in place.
+
+## Phase 4.1 — Record classifications and navigation
+
+- Character Dossiers include person and collective records; organization records are listed separately.
+- Maddox Bentley and Kaiden Mateo are person records with reciprocal dossier links. Pending case references remain non-navigation labels until approved records are supplied.
+- The Hex Collective retains `collective` as a record kind and may retain `Independent collective` as its organization metadata.
+- Organizations are available from the homepage, bottom/top navigation, and `#/organizations`.
+- Radiant Path remains a single organization record with its existing ID and direct `#/dossier/ORG-RADIANT-PATH` route.
+- The Alderline Incident subject record is removed; legitimate Alderline transportation and location records are separate and must not be inferred or removed.
 
 ## Phase 3 release-preparation status
 

@@ -39,6 +39,44 @@ if archive:
     evidence = {record["id"]: record for record in archive.get("evidence", [])}
 
     for record in subjects.values():
+        if record.get("id") == "INC-ALDERLINE" or record.get("name") == "The Alderline Incident":
+            errors.append("public archive: unestablished Alderline Incident record is present")
+
+    hex_collective = subjects.get("ORG-HEX-COLLECTIVE")
+    if not hex_collective or hex_collective.get("kind") != "collective":
+        errors.append("ORG-HEX-COLLECTIVE: expected collective classification")
+
+    radiant_path = subjects.get("ORG-RADIANT-PATH")
+    if not radiant_path or radiant_path.get("kind") != "organization":
+        errors.append("ORG-RADIANT-PATH: expected organization classification")
+    maddox = subjects.get("PERSON-MADDOX-BENTLEY")
+    if not maddox or maddox.get("kind") != "person":
+        errors.append("PERSON-MADDOX-BENTLEY: expected person classification")
+    kaiden = subjects.get("PERSON-KAIDEN-MATEO")
+    if not kaiden or kaiden.get("kind") != "person":
+        errors.append("PERSON-KAIDEN-MATEO: expected person classification")
+    if maddox and "PERSON-KAIDEN-MATEO" not in maddox.get("relatedIds", []):
+        errors.append("PERSON-MADDOX-BENTLEY: missing Kaiden reciprocal relation")
+    if kaiden and "PERSON-MADDOX-BENTLEY" not in kaiden.get("relatedIds", []):
+        errors.append("PERSON-KAIDEN-MATEO: missing Maddox reciprocal relation")
+
+    quentin = subjects.get("SUBJECT-QUENTIN-MONROE")
+    moth = subjects.get("SUBJECT-MOTH")
+    cameron = subjects.get("SUBJECT-CAMERON-LINDELL")
+    sebastian = subjects.get("SUBJECT-SEBASTIAN-SOLENNE")
+    if quentin:
+        if "SUBJECT-CAMERON-LINDELL" not in quentin.get("relatedIds", []) or "SUBJECT-MOTH" not in quentin.get("relatedIds", []):
+            errors.append("SUBJECT-QUENTIN-MONROE: missing approved character relations")
+    if moth:
+        if "SUBJECT-CAMERON-LINDELL" not in moth.get("relatedIds", []) or "SUBJECT-QUENTIN-MONROE" not in moth.get("relatedIds", []):
+            errors.append("SUBJECT-MOTH: missing approved character relations")
+    if cameron:
+        if "SUBJECT-QUENTIN-MONROE" not in cameron.get("relatedIds", []) or "SUBJECT-MOTH" not in cameron.get("relatedIds", []):
+            errors.append("SUBJECT-CAMERON-LINDELL: missing approved character relations")
+    if sebastian and "ORG-RADIANT-PATH" not in sebastian.get("relatedIds", []):
+        errors.append("SUBJECT-SEBASTIAN-SOLENNE: missing Radiant Path relation")
+
+    for record in subjects.values():
         portrait = record.get("portrait")
         if portrait and not (ROOT / portrait).is_file():
             errors.append(f"{record['id']}: missing portrait {portrait}")
@@ -82,6 +120,7 @@ if "https://telegram.org/js/telegram-web-app.js" not in html:
 required_routes = [
     '"timeline"',
     '"dossiers"',
+    '"organizations"',
     '"dossier"',
     '"cases"',
     '"evidence"',

@@ -5,6 +5,7 @@
   const sections = [
     { id: "timeline", label: "Timeline", icon: "timeline" },
     { id: "dossiers", label: "Dossiers", icon: "dossiers" },
+    { id: "organizations", label: "Organizations", icon: "organizations" },
     { id: "cases", label: "Case Files", icon: "cases" },
     { id: "connections", label: "Connections", icon: "connections" },
     { id: "anomalies", label: "Anomalies", icon: "anomalies" },
@@ -20,6 +21,7 @@
   const icons = {
     timeline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2"/></svg>',
     dossiers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5.5 20c.7-4 2.9-6 6.5-6s5.8 2 6.5 6"/></svg>',
+    organizations: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h6M9 14h6M9 18h6"/></svg>',
     cases: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 7h18v12H3zM8 7V4h8v3"/><path d="M3 12h18"/></svg>',
     connections: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 11l10-5M7 13l10 5"/></svg>',
     anomalies: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.01"/></svg>',
@@ -205,6 +207,7 @@
     const quickLinks = [
       ["timeline", "Investigation Timeline", "Chronology"],
       ["dossiers", "Character Dossiers", "Subjects"],
+      ["organizations", "Organizations", "Collective organizations"],
       ["cases", "Case Files", "Evidence"],
       ["connections", "Connections", "Relations"],
       ["anomalies", "Anomalies", "Unresolved data"],
@@ -260,12 +263,19 @@
   }
 
   function dossierCard(item) {
+    const recordLabel = item.kind === "person"
+      ? "person"
+      : item.kind === "collective"
+        ? "collective"
+        : item.kind === "organization"
+          ? "organization"
+          : item.kind;
     return `
       <article class="card dossier-card">
         <a class="card-button" href="#/dossier/${encodeURIComponent(item.id)}">
           ${imageHtml(item.portrait, item.name, "card-image dossier-thumb")}
           <div class="card-copy">
-            <span class="tag">${escapeHtml(item.classification || item.kind)}</span>
+            <span class="tag">${escapeHtml(recordLabel)}</span>
             <h3>${escapeHtml(item.name)}</h3>
             ${item.role ? `<p class="record-role">${escapeHtml(item.role)}</p>` : ""}
             <p>${escapeHtml(item.summary || "Data pending.")}</p>
@@ -290,11 +300,24 @@
 
   function dossiersPage() {
     activeRoute = "dossiers";
-    const subjects = archive.subjects || [];
-    const content = subjects.length
-      ? `<div class="card-grid">${subjects.map(dossierCard).join("")}</div>`
+    const dossiers = (archive.subjects || []).filter(item =>
+      item.kind === "person" || item.kind === "collective"
+    );
+    const content = dossiers.length
+      ? `<div class="card-grid">${dossiers.map(dossierCard).join("")}</div>`
       : emptyState("No dossiers available", "Future character and organization records will appear here.");
-    return `${pageHeading("Archive records", "Investigation Dossiers", subjects.length)}${content}`;
+    return `${pageHeading("Character records", "Character Dossiers", dossiers.length)}${content}`;
+  }
+
+  function organizationsPage() {
+    activeRoute = "organizations";
+    const organizations = (archive.subjects || []).filter(item =>
+      item.kind === "organization"
+    );
+    const content = organizations.length
+      ? `<div class="card-grid">${organizations.map(dossierCard).join("")}</div>`
+      : emptyState("No organizations available", "Future organization records will appear here.");
+    return `${pageHeading("Organization records", "Organizations", organizations.length)}${content}`;
   }
 
   function casesPage() {
@@ -332,13 +355,28 @@
     const metadata = [
       { label: "Classification", value: item.classification || item.kind },
       item.role ? { label: "Role", value: item.role } : null,
+      item.relationship ? { label: "Relationship", value: item.relationship } : null,
+      item.association ? { label: "Association", value: item.association } : null,
+      item.knownAlias ? { label: "Known alias", value: item.knownAlias } : null,
+      item.additionalAlias ? { label: "Additional alias", value: item.additionalAlias } : null,
+      item.realName ? { label: "Real name", value: item.realName } : null,
+      item.age != null ? { label: "Age", value: item.age } : null,
+      item.height ? { label: "Height", value: item.height } : null,
+      item.occupation ? { label: "Occupation", value: item.occupation } : null,
+      item.formerOccupation ? { label: "Former occupation", value: item.formerOccupation } : null,
+      item.archiveRole ? { label: "Archive role", value: item.archiveRole } : null,
+      item.affiliation ? { label: "Affiliation", value: item.affiliation } : null,
+      item.position ? { label: "Position", value: item.position } : null,
+      item.specialization ? { label: "Specialization", value: item.specialization } : null,
+      item.occultKnowledge ? { label: "Occult knowledge", value: item.occultKnowledge } : null,
+      item.capabilities ? { label: "Capabilities", value: item.capabilities } : null,
+      item.directContact ? { label: "Direct contact", value: item.directContact } : null,
       item.members != null ? { label: "Members", value: item.members } : null,
       founder ? {
         label: "Founder",
         value: `<a href="#/dossier/${encodeURIComponent(founder.id)}">${escapeHtml(founder.name)}</a>`
       } : null,
       item.base ? { label: "Base", value: item.base } : null,
-      item.specialization ? { label: "Specialization", value: item.specialization } : null,
       item.discipline ? { label: "Discipline", value: item.discipline } : null,
       item.disposition ? { label: "Disposition", value: item.disposition } : null,
       item.location ? { label: "Location", value: item.location } : null,
@@ -360,7 +398,8 @@
   function dossierFieldNotesHtml(item) {
     const hasPersonalNotes = Boolean(item.personalNotes);
     const notes = hasPersonalNotes ? item.personalNotes : item.profile || "Data pending.";
-    const heading = hasPersonalNotes ? "Cameron's personal notes" : "Investigative field notes";
+    const heading = item.personalNotesLabel
+      || (hasPersonalNotes ? "Cameron's personal notes" : "Investigative field notes");
 
     return `
       <details class="field-notes">
@@ -377,8 +416,7 @@
         ? `<a class="relation-link" href="#/evidence/${encodeURIComponent(evidence.id)}">${escapeHtml(evidence.title)}</a>`
         : "";
     }).join("");
-    const relatedIds = [...new Set(item.relatedIds || [])]
-      .filter(subjectId => subjectId !== item.founderId);
+    const relatedIds = [...new Set(item.relatedIds || [])];
     const relatedLinks = relatedIds.map(subjectId => {
       const subject = archive.subjects.find(record => record.id === subjectId);
       return subject
@@ -403,16 +441,28 @@
   }
 
   function dossierDetail(item) {
+    const returnRoute = item.kind === "organization" ? "organizations" : "dossiers";
+    const recordLabel = item.kind === "person"
+      ? "person"
+      : item.kind === "collective"
+        ? "collective"
+        : item.kind === "organization"
+          ? "organization"
+          : item.kind;
+    const returnLabel = item.kind === "organization" ? "Back to organizations" : "Back to dossiers";
     return `
-      <a class="detail-back" href="#/dossiers">Back to dossiers</a>
+      <a class="detail-back" href="#/${returnRoute}">${returnLabel}</a>
       <div class="detail-layout dossier-layout">
         <div class="detail-media dossier-media">${imageHtml(item.portrait, item.name, "")}</div>
         <article class="detail-body">
-          <span class="tag">${escapeHtml(item.classification || item.kind)}</span>
+          <span class="tag">${escapeHtml(recordLabel)}</span>
           <p class="eyebrow">Dossier record</p>
           <h1>${escapeHtml(item.name)}</h1>
           ${dossierMetadataHtml(item)}
-          ${item.description ? `<p class="dossier-description">${escapeHtml(item.description)}</p>` : ""}
+          ${item.description ? `
+            ${item.descriptionLabel ? `<p class="dossier-section-label">${escapeHtml(item.descriptionLabel)}</p>` : ""}
+            <p class="dossier-description">${escapeHtml(item.description)}</p>
+          ` : ""}
           ${dossierFieldNotesHtml(item)}
           ${dossierRelatedLinksHtml(item)}
         </article>
@@ -422,7 +472,7 @@
 
   function detailPage(type, id) {
     const isEvidence = type === "evidence";
-    activeRoute = isEvidence ? "cases" : "dossiers";
+    if (isEvidence) activeRoute = "cases";
 
     if (isEvidence) {
       const item = (archive.evidence || []).find(record => record.id === id);
@@ -456,6 +506,9 @@
         ${emptyState("Record unavailable", "This dossier route does not match an approved archive entry.")}`;
     }
 
+    activeRoute = item.kind === "organization"
+      ? "organizations"
+      : "dossiers";
     return dossierDetail(item);
   }
 
@@ -481,6 +534,9 @@
         break;
       case "dossiers":
         content = dossiersPage();
+        break;
+      case "organizations":
+        content = organizationsPage();
         break;
       case "dossier":
         content = detailPage("dossier", parts[1] || "");

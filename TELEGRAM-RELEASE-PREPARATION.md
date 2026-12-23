@@ -41,6 +41,14 @@ For The Hex Collective organization dossier:
 
 `https://<approved-deployment-url>/#/dossier/ORG-HEX-COLLECTIVE`
 
+For Maddox Bentley:
+
+`https://<approved-deployment-url>/#/dossier/PERSON-MADDOX-BENTLEY`
+
+For Kaiden Mateo:
+
+`https://<approved-deployment-url>/#/dossier/PERSON-KAIDEN-MATEO`
+
 If GitHub Pages uses a repository subpath, keep all relative URLs as shown. Do not add a leading `/` to asset or data paths.
 
 ## Telegram WebApp integration
@@ -108,10 +116,12 @@ If a bot or webhook is later required:
 - Confirm direct `#/dossier/SUBJECT-SEBASTIAN-SOLENNE` opens the dossier.
 - Confirm direct `#/dossier/ORG-RADIANT-PATH` opens the organization dossier.
 - Confirm direct `#/dossier/ORG-HEX-COLLECTIVE` opens The Hex Collective dossier.
+- Confirm direct `#/dossier/PERSON-MADDOX-BENTLEY` opens Maddox Bentley's dossier.
+- Confirm direct `#/dossier/PERSON-KAIDEN-MATEO` opens Kaiden Mateo's dossier.
 - Confirm asset images load.
 - Confirm missing portrait fallback renders correctly.
 - Confirm safe-area spacing around top and bottom navigation.
-- Confirm all six navigation destinations remain tappable.
+- Confirm all seven navigation destinations remain tappable.
 - Confirm browser back navigation does not navigate outside the app unexpectedly.
 - Confirm no console or network errors.
 
@@ -151,7 +161,7 @@ If a bot or webhook is later required:
 ### Outstanding issues
 
 - Phase 4 changes have not been pushed; creator approval is required before deployment.
-- Canonical data for Cameron Lindell, Moth, Sebastian Solenne, and the Alderline incident remains pending. Radiant Path contains only the approved Phase 4 details.
+- Approved Phase 4 character and organization content is local and undeployed. No BotFather or Pages configuration change is made until creator approval.
 - Timeline, connections, anomalies, and locations remain intentionally empty.
 - Telegram mobile and desktop behavior requires final testing inside the Telegram clients.
 

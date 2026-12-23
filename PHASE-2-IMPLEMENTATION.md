@@ -13,7 +13,7 @@
   - `#/connections`
   - `#/anomalies`
   - `#/locations`
-- Added local JSON-backed records for Cameron Lindell, Moth, Sebastian Solenne, Radiant Path, the Alderline incident, and approved evidence `EV-RM11-E001`.
+- Added local JSON-backed records for the approved characters and organizations, and approved evidence `EV-RM11-E001`.
 - Added direct evidence-to-subject relationship rendering.
 - Added missing-record, missing-image, and unavailable-data fallbacks.
 - Added Telegram Mini App initialization where the Telegram WebApp API is present.
@@ -21,7 +21,7 @@
 
 ## Data boundary
 
-Character and incident records without approved descriptions retain their existing `Data pending` content. Radiant Path uses only the organization description, classification, founder, location, and investigation status supplied for Phase 4. No additional canon was inferred.
+All supplied approved character content remains sourced from `data/archive.json`. Radiant Path and The Hex Collective retain their supplied descriptions and metadata. No unapproved canon was inferred.
 
 ## Phase 4 dossier presentation
 
@@ -29,6 +29,9 @@ Character and incident records without approved descriptions retain their existi
 - Dossier details include metadata, expandable notes, linked and pending references, and a return-to-dossiers control.
 - The Radiant Path organization image is cataloged in `asset-manifest.json` and `ASSET-INVENTORY.md`.
 - The Hex Collective uses the same dossier renderer, with separate Cameron notes and explicit pending reference labels.
+- Character Dossiers are filtered to person and collective records, including Maddox Bentley and Kaiden Mateo. Organizations use a dedicated listing; Radiant Path and The Hex Collective remain in separate classifications.
+- Maddox and Kaiden use reciprocal active dossier links. Kaiden's café and Vale references remain non-linked pending references until supplied archive records exist.
+- Quentin Monroe, Moth, Cameron Lindell, and Sebastian Solenne use their approved descriptions, personal notes, metadata, and reciprocal character links.
 - The default archive colors and requested font stacks are defined in `css/styles.css`, with local monospace fallbacks.
 
 ## Validation
@@ -55,7 +58,7 @@ Validation includes:
 
 ## Outstanding issues
 
-- Canonical narrative details have not been approved or supplied for Cameron Lindell, Moth, Sebastian Solenne, or the Alderline incident.
+- Canonical narrative details have not been approved or supplied for Cameron Lindell, Moth, or Sebastian Solenne.
 - Timeline, connection, anomaly, and location records are intentionally empty.
 - Telegram behavior requires loading inside a real Telegram Mini App context for full live verification.
 - Browser compatibility must receive final visual verification in the installed target browsers.
