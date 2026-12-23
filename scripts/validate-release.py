@@ -37,6 +37,18 @@ archive = read_json("data/archive.json")
 if archive:
     subjects = {record["id"]: record for record in archive.get("subjects", [])}
     evidence = {record["id"]: record for record in archive.get("evidence", [])}
+    locations = {record["id"]: record for record in archive.get("locations", [])}
+    location_categories = {record["id"]: record for record in archive.get("locationCategories", [])}
+
+    expected_locations = {
+        "LOCATION-MERIDIAN-WALK",
+        "LOCATION-BRIDGEWAY",
+        "LOCATION-ALDER-CASCADE",
+        "LOCATION-ALDERLINE",
+        "LOCATION-ALDERBRIDGE-BUS-NETWORK"
+    }
+    if set(locations) != expected_locations:
+        errors.append("archive.json: unexpected location record set")
 
     for record in subjects.values():
         if record.get("id") == "INC-ALDERLINE" or record.get("name") == "The Alderline Incident":
@@ -75,6 +87,17 @@ if archive:
             errors.append("SUBJECT-CAMERON-LINDELL: missing approved character relations")
     if sebastian and "ORG-RADIANT-PATH" not in sebastian.get("relatedIds", []):
         errors.append("SUBJECT-SEBASTIAN-SOLENNE: missing Radiant Path relation")
+
+    for location in locations.values():
+        artwork = location.get("artwork")
+        if not artwork or not (ROOT / artwork).is_file():
+            errors.append(f"{location['id']}: missing location artwork {artwork}")
+        category = location.get("category")
+        if category and category not in location_categories:
+            errors.append(f"{location['id']}: unknown location category {category}")
+        for related_id in location.get("relatedIds", []):
+            if related_id not in locations:
+                errors.append(f"{location['id']}: unknown related location {related_id}")
 
     for record in subjects.values():
         portrait = record.get("portrait")
@@ -122,6 +145,7 @@ required_routes = [
     '"dossiers"',
     '"organizations"',
     '"dossier"',
+    '"location"',
     '"cases"',
     '"evidence"',
     '"connections"',

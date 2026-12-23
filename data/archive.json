@@ -172,5 +172,112 @@
   "timeline": [],
   "connections": [],
   "anomalies": [],
-  "locations": []
+  "locationCategories": [
+    { "id": "districts", "name": "Districts" },
+    { "id": "transportation", "name": "Transportation" },
+    { "id": "public-landmarks", "name": "Public landmarks" },
+    { "id": "commercial-establishments", "name": "Commercial establishments" },
+    { "id": "private-establishments", "name": "Private establishments" }
+  ],
+  "locations": [
+    {
+      "id": "LOCATION-MERIDIAN-WALK",
+      "name": "Meridian Walk",
+      "kind": "location",
+      "category": "public-landmarks",
+      "classification": "Public promenade",
+      "subcategory": "Recreation / Commercial",
+      "district": "Meridian Waterfront",
+      "publicAccess": "Open",
+      "summary": "The primary waterfront promenade of Alderbridge.",
+      "description": "The primary waterfront promenade of Alderbridge. Meridian Walk features restaurants, public gardens, recreational spaces, performance areas, and scenic views across the waterfront.",
+      "frequentedFor": [
+        "Dining and social gatherings",
+        "Walking and recreation",
+        "Public performances",
+        "Tourism",
+        "Content creation",
+        "Waterfront photography"
+      ],
+      "artwork": "assets/locations/meridian-walk.png",
+      "relatedIds": ["LOCATION-ALDER-CASCADE", "LOCATION-BRIDGEWAY"]
+    },
+    {
+      "id": "LOCATION-BRIDGEWAY",
+      "name": "The Bridgeway",
+      "kind": "location",
+      "category": "transportation",
+      "classification": "Transportation infrastructure",
+      "subcategory": "Elevated and surface light rail",
+      "publicAccess": "Passenger service",
+      "summary": "Alderbridge's elevated and surface light-rail network.",
+      "description": "Alderbridge's elevated and surface light-rail network, connecting major commercial, residential, technological, and recreational districts throughout the city.\n\nThe system offers passengers extensive views of the city and provides connections to major public destinations, including Meridian Walk.",
+      "frequentedFor": [
+        "Daily commuting",
+        "Cross-district travel",
+        "Tourism",
+        "Commercial and recreational access"
+      ],
+      "artwork": "assets/locations/bridgeway.png",
+      "relatedIds": ["LOCATION-ALDERLINE", "LOCATION-ALDERBRIDGE-BUS-NETWORK", "LOCATION-MERIDIAN-WALK"]
+    },
+    {
+      "id": "LOCATION-ALDER-CASCADE",
+      "name": "Alder Cascade",
+      "kind": "location",
+      "category": "public-landmarks",
+      "classification": "Civic landmark",
+      "subcategory": "Public attraction",
+      "district": "Meridian Waterfront",
+      "publicAccess": "Open",
+      "summary": "A monumental engineered waterfall forming part of Alderbridge's waterfront identity.",
+      "description": "A monumental engineered waterfall forming part of Alderbridge's waterfront identity.\n\nProgrammable lighting, mist projection, and public music installations transform the Cascade into a particularly prominent attraction after dark.",
+      "frequentedFor": [
+        "Sightseeing",
+        "Photography",
+        "Social gatherings",
+        "Public celebrations",
+        "Evening recreation"
+      ],
+      "artwork": "assets/locations/alder-cascade.png",
+      "relatedIds": ["LOCATION-MERIDIAN-WALK"]
+    },
+    {
+      "id": "LOCATION-ALDERLINE",
+      "name": "The Alderline",
+      "kind": "location",
+      "category": "transportation",
+      "classification": "Transportation infrastructure",
+      "subcategory": "Underground subway",
+      "publicAccess": "Passenger service",
+      "summary": "Alderbridge's underground railway network.",
+      "description": "Alderbridge's underground railway network, predating much of the city's contemporary technological infrastructure.\n\nHistoric tilework, brick corridors, and industrial steel structures coexist with modern information displays and digital fare systems.",
+      "frequentedFor": [
+        "Daily commuting",
+        "Cross-district transportation",
+        "Underground transit connections"
+      ],
+      "artwork": "assets/locations/alderline.png",
+      "relatedIds": ["LOCATION-BRIDGEWAY", "LOCATION-ALDERBRIDGE-BUS-NETWORK"]
+    },
+    {
+      "id": "LOCATION-ALDERBRIDGE-BUS-NETWORK",
+      "name": "Alderbridge Bus Network",
+      "kind": "location",
+      "category": "transportation",
+      "classification": "Transportation infrastructure",
+      "subcategory": "Public bus service",
+      "publicAccess": "Passenger service",
+      "summary": "A citywide public transportation network serving Alderbridge.",
+      "description": "A citywide public transportation network that remains particularly important throughout Alderbridge's older, residential, and working-class districts.\n\nThe bus network supplements rail transportation and provides access to destinations beyond major transportation corridors.",
+      "frequentedFor": [
+        "Daily commuting",
+        "Local neighborhood transportation",
+        "Transit connections",
+        "Residential and commercial access"
+      ],
+      "artwork": "assets/locations/alderbridge-bus-network.png",
+      "relatedIds": ["LOCATION-ALDERLINE", "LOCATION-BRIDGEWAY"]
+    }
+  ]
 }

@@ -30,6 +30,7 @@ All supplied approved character content remains sourced from `data/archive.json`
 - The Radiant Path organization image is cataloged in `asset-manifest.json` and `ASSET-INVENTORY.md`.
 - The Hex Collective uses the same dossier renderer, with separate Cameron notes and explicit pending reference labels.
 - Character Dossiers are filtered to person and collective records, including Maddox Bentley and Kaiden Mateo. Organizations use a dedicated listing; Radiant Path and The Hex Collective remain in separate classifications.
+- The Location Archive now contains five approved Alderbridge records with shared listing/detail rendering and reciprocal location links.
 - Maddox and Kaiden use reciprocal active dossier links. Kaiden's café and Vale references remain non-linked pending references until supplied archive records exist.
 - Quentin Monroe, Moth, Cameron Lindell, and Sebastian Solenne use their approved descriptions, personal notes, metadata, and reciprocal character links.
 - The default archive colors and requested font stacks are defined in `css/styles.css`, with local monospace fallbacks.

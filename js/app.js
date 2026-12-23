@@ -320,6 +320,106 @@
     return `${pageHeading("Organization records", "Organizations", organizations.length)}${content}`;
   }
 
+  function locationCard(item) {
+    const category = (archive.locationCategories || []).find(record => record.id === item.category);
+    return `
+      <article class="card dossier-card location-card">
+        <a class="card-button" href="#/location/${encodeURIComponent(item.id)}">
+          ${imageHtml(item.artwork, item.name, "card-image dossier-thumb")}
+          <div class="card-copy">
+            <span class="tag">${escapeHtml(item.classification || "location")}</span>
+            ${category ? `<p class="location-category">${escapeHtml(category.name)}</p>` : ""}
+            <h3>${escapeHtml(item.name)}</h3>
+            <p>${escapeHtml(item.summary || "Data pending.")}</p>
+            <span class="view-location">View Location</span>
+          </div>
+        </a>
+      </article>
+    `;
+  }
+
+  function locationsPage() {
+    activeRoute = "locations";
+    const locations = archive.locations || [];
+    const content = locations.length
+      ? `<div class="card-grid">${locations.map(locationCard).join("")}</div>`
+      : emptyState("Locations pending", "No approved location records are in the archive.");
+    return `${pageHeading("Geographic and spatial records", "Location Archive", locations.length)}${content}`;
+  }
+
+  function locationMetadataHtml(item) {
+    const category = (archive.locationCategories || []).find(record => record.id === item.category);
+    const metadata = [
+      { label: "Classification", value: item.classification || item.kind },
+      item.subcategory ? { label: "Category", value: item.subcategory } : null,
+      category ? { label: "Record category", value: category.name } : null,
+      item.district ? { label: "District", value: item.district } : null,
+      item.publicAccess ? { label: "Public access", value: item.publicAccess } : null
+    ].filter(Boolean);
+
+    return `
+      <dl class="dossier-metadata">
+        ${metadata.map(({ label, value }) => `
+          <div class="dossier-metadata__row">
+            <dt>${escapeHtml(label)}</dt>
+            <dd>${escapeHtml(value)}</dd>
+          </div>
+        `).join("")}
+      </dl>
+    `;
+  }
+
+  function locationRelatedLinksHtml(item) {
+    const locations = archive.locations || [];
+    const links = (item.relatedIds || []).map(locationId => {
+      const location = locations.find(record => record.id === locationId);
+      return location
+        ? `<a class="relation-link" href="#/location/${encodeURIComponent(location.id)}">${escapeHtml(location.name)}</a>`
+        : "";
+    }).join("");
+
+    return links
+      ? `<div class="location-frequented">
+          <h2>Related Records</h2>
+          <div class="relation-list" aria-label="Related locations">${links}</div>
+        </div>`
+      : "";
+  }
+
+  function locationDetailPage(id) {
+    activeRoute = "locations";
+    const item = (archive.locations || []).find(record => record.id === id);
+    if (!item) {
+      return `${pageHeading("Location records", "Location not found", null)}
+        ${emptyState("Record unavailable", "This location route does not match an approved archive entry.")}`;
+    }
+
+    const frequented = (item.frequentedFor || []).map(entry =>
+      `<li>${escapeHtml(entry)}</li>`
+    ).join("");
+
+    return `
+      <a class="detail-back" href="#/locations">Back to locations</a>
+      <div class="detail-layout dossier-layout">
+        <div class="detail-media dossier-media">${imageHtml(item.artwork, item.name, "")}</div>
+        <article class="detail-body location-detail">
+          <span class="tag">${escapeHtml(item.classification || item.kind)}</span>
+          <p class="eyebrow">Location record</p>
+          <h1>${escapeHtml(item.name)}</h1>
+          ${locationMetadataHtml(item)}
+          <p class="dossier-description">${escapeHtml(item.description)}</p>
+          ${frequented ? `
+            <div class="location-frequented">
+              <h2>Frequented For</h2>
+              <ul>${frequented}</ul>
+            </div>
+          ` : ""}
+          ${locationRelatedLinksHtml(item)}
+        </article>
+      </div>
+    `;
+  }
+
   function casesPage() {
     activeRoute = "cases";
     const evidence = archive.evidence || [];
@@ -541,6 +641,9 @@
       case "dossier":
         content = detailPage("dossier", parts[1] || "");
         break;
+      case "location":
+        content = locationDetailPage(parts[1] || "");
+        break;
       case "cases":
         content = casesPage();
         break;
@@ -554,7 +657,7 @@
         content = genericListPage("anomalies", "Anomalies", "Unresolved observations", "anomalies");
         break;
       case "locations":
-        content = genericListPage("locations", "Location Archive", "Geographic and spatial records", "locations");
+        content = locationsPage();
         break;
       default:
         content = `${pageHeading("Archive", "Section not found", null)}

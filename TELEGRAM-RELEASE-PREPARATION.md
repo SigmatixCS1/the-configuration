@@ -49,6 +49,10 @@ For Kaiden Mateo:
 
 `https://<approved-deployment-url>/#/dossier/PERSON-KAIDEN-MATEO`
 
+Location direct routes use the `#/location/<location-id>` form, for example:
+
+`https://<approved-deployment-url>/#/location/LOCATION-MERIDIAN-WALK`
+
 If GitHub Pages uses a repository subpath, keep all relative URLs as shown. Do not add a leading `/` to asset or data paths.
 
 ## Telegram WebApp integration

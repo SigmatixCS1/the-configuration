@@ -109,6 +109,61 @@
       "bytes": 231006,
       "sha256": "902566D8C531CB5D7FB08E6DB90C4BDCDB7AE144B15C139CA675E0FE2BA3CC12",
       "usage": ["evidence-viewer"]
+    },
+    {
+      "id": "LOC-001",
+      "path": "assets/locations/meridian-walk.png",
+      "category": "location",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3497264,
+      "sha256": "8EEB6F864887C0757BFCEB6CC2B43EA32EA7DBFD97A7E650A90883F378AA0B71",
+      "usage": ["location-list", "location-dossier"]
+    },
+    {
+      "id": "LOC-002",
+      "path": "assets/locations/bridgeway.png",
+      "category": "location",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3458464,
+      "sha256": "B5413C0B94ABEC81BB1921119649AD3A81BA9CBDCBC9B4230F6324657F45A326",
+      "usage": ["location-list", "location-dossier"]
+    },
+    {
+      "id": "LOC-003",
+      "path": "assets/locations/alder-cascade.png",
+      "category": "location",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3466364,
+      "sha256": "707D8DAD95948520845F3CEB1B7E8181702FE588B59E214591A3AD695BA2DD0B",
+      "usage": ["location-list", "location-dossier"]
+    },
+    {
+      "id": "LOC-004",
+      "path": "assets/locations/alderline.png",
+      "category": "location",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3081251,
+      "sha256": "C76CB94812357FDA8204FCD8B4546019BED07CB46131E14E61EDF19ED5EFE2F9",
+      "usage": ["location-list", "location-dossier"]
+    },
+    {
+      "id": "LOC-005",
+      "path": "assets/locations/alderbridge-bus-network.png",
+      "category": "location",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3309765,
+      "sha256": "5E30E404974B018BF3A905D4B3266CF80AE1BD8E65662911DAA1A82F48A9672E",
+      "usage": ["location-list", "location-dossier"]
     }
   ]
 }

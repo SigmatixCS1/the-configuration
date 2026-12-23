@@ -130,6 +130,12 @@ Unapproved narrative details must remain unpopulated. Supplied Phase 4 character
 
 - Character Dossiers include person and collective records; organization records are listed separately.
 - Maddox Bentley and Kaiden Mateo are person records with reciprocal dossier links. Pending case references remain non-navigation labels until approved records are supplied.
+
+## Phase 5.1 — Alderbridge locations
+
+- Location records use stable `LOCATION-*` IDs and direct `#/location/<id>` routes.
+- Locations share the dossier layout with location-specific classification, district/access, description, frequented-for, and related-location sections.
+- The location taxonomy is stored in `locationCategories` and can be expanded without duplicating records.
 - The Hex Collective retains `collective` as a record kind and may retain `Independent collective` as its organization metadata.
 - Organizations are available from the homepage, bottom/top navigation, and `#/organizations`.
 - Radiant Path remains a single organization record with its existing ID and direct `#/dossier/ORG-RADIANT-PATH` route.

@@ -695,6 +695,46 @@ h3 {
   text-transform: uppercase;
 }
 
+.location-category,
+.view-location {
+  color: var(--muted);
+  font-family: var(--font-metadata);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+}
+
+.view-location {
+  display: inline-block;
+  margin-top: 9px;
+  color: var(--cyan);
+}
+
+.location-frequented {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.location-frequented h2 {
+  margin: 0 0 8px;
+  color: var(--terminal-green);
+  font-family: var(--font-headings);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.location-frequented ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-family: var(--font-notes);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
 .empty-state {
   padding: 26px 18px;
   border: 1px dashed var(--line);
