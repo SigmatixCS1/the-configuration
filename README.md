@@ -40,9 +40,10 @@ From the repository root:
 
 ```powershell
 python scripts\validate-release.py
+node --test scripts\test-dossiers.js
 ```
 
-The validator checks asset manifest integrity, JSON cross-references, HTML relative references, route definitions, and Telegram integration hooks. It does not deploy or publish the site.
+The validator checks asset manifest integrity, JSON cross-references, HTML relative references, route definitions, and Telegram integration hooks. The Node.js tests check dossier profile and notes rendering. Neither command deploys or publishes the site.
 
 ## Version
 

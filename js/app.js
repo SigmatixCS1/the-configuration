@@ -904,17 +904,25 @@
   }
 
   function dossierFieldNotesHtml(item) {
-    const hasPersonalNotes = Boolean(item.personalNotes);
-    const notes = hasPersonalNotes ? item.personalNotes : item.profile || "Data pending.";
-    const heading = item.personalNotesLabel
-      || (hasPersonalNotes ? "Cameron's personal notes" : "Investigative field notes");
-
-    return `
+    const entries = [];
+    if (item.profile) {
+      entries.push({ heading: "Investigative field notes", notes: item.profile });
+    }
+    if (item.kind !== "organization" && item.personalNotes) {
+      entries.push({
+        heading: item.personalNotesLabel || "Cameron's personal notes",
+        notes: item.personalNotes
+      });
+    }
+    if (!entries.length && item.kind !== "organization") {
+      entries.push({ heading: "Investigative field notes", notes: "Data pending." });
+    }
+    return entries.map(({ heading, notes }) => `
       <details class="field-notes">
         <summary>${escapeHtml(heading)}</summary>
         <p>${escapeHtml(notes)}</p>
       </details>
-    `;
+    `).join("");
   }
 
   function dossierRelatedLinksHtml(item) {
@@ -992,7 +1000,7 @@
               <ul>${item.frequentedFor.map(entry => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>
             </section>
           ` : ""}
-          ${item.personalNotes ? `
+          ${item.kind === "organization" && item.personalNotes ? `
             <details class="organization-investigation-notes">
               <summary>Cameron Lindell — Personal Investigative Notes</summary>
               <p>${escapeHtml(item.personalNotes).replace(/\n/g, "<br>")}</p>
@@ -1004,7 +1012,7 @@
               <ul>${item.suspectedPhenomena.map(entry => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>
             </section>
           ` : ""}
-          ${item.kind === "organization" ? "" : dossierFieldNotesHtml(item)}
+          ${dossierFieldNotesHtml(item)}
           ${dossierRelatedLinksHtml(item)}
         </article>
       </div>
