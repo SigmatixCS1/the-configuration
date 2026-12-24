@@ -47,6 +47,7 @@ The current asset library contains one branding image, eight character portraits
 | ANOM-005C | `assets/anomalies/cafe-broken-glass.png` | Incident reconstruction | PNG | 1060 x 1484 | 2,429,107 bytes | `B95714C5BF71C074027205B0B0DD9D92F5EC9CBBADDC1DB97DCB17FC11DA9FC1` |
 | ANOM-005D | `assets/anomalies/cafe-psychic-restraint.png` | Incident reconstruction | PNG | 1448 x 1086 | 2,359,384 bytes | `392148CA1F09FC03BEF021DEC63A7AE4AC5FD2DFF20FBDF23F87B79D2126A8F5` |
 | ANOM-005E | `assets/anomalies/cafe-emotional-break.png` | Incident reconstruction | PNG | 1448 x 1086 | 2,460,716 bytes | `88CCB128F19AC6B28751BDA8EB151BB0B03891AD689B31037B0C927CC4D11E79` |
+| ANOM-007 | `assets/anomalies/spiritual-authority-pattern.png` | Incident reconstruction | PNG | 1536 x 1024 | 2,526,235 bytes | `D7E5B0B7E7BD2914A8057C1FFCB8E79DED423F7B5B0D87549ABF1D11E628E005` |
 
 ## Intended usage
 

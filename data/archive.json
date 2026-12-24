@@ -452,6 +452,36 @@
       "relatedAnomalyIds": ["CONFIG-ANOMALY-005"],
       "relatedLocationIds": [],
       "relatedCaseIds": []
+    },
+    {
+      "id": "CONFIG-ANOMALY-007",
+      "name": "The Ascendance of Spiritual Authority",
+      "category": "incident",
+      "classification": "Incident / Spiritual Authority Anomaly",
+      "status": "Preliminary Assessment",
+      "investigator": "Cameron Lindell",
+      "summary": "An emerging pattern associates Sebastian Solenne and Everest with the growing influence of Radiant Path and the Congregation of the Unveiled. A third subject appears in the preliminary pattern but remains unidentified.\n\nDirect associations among the three subjects and the two organizations remain unverified.",
+      "investigativeInterests": [
+        "Patterns of increasing spiritual authority.",
+        "Relationships between public doctrine and follower behavior.",
+        "Differences and possible similarities between Radiant Path and the Congregation.",
+        "The unidentified third subject.",
+        "Possible symbolic or institutional mechanisms, without presuming a shared cause."
+      ],
+      "unverifiedAssociations": [
+        "Sebastian Solenne / Radiant Path",
+        "Everest / the Congregation of the Unveiled",
+        "A third unidentified subject",
+        "Any direct relationship among the three subjects"
+      ],
+      "annotation": "The pattern is visually suggestive, but a pattern in an illustration is not evidence of a direct association.",
+      "mainThumbnail": "assets/anomalies/spiritual-authority-pattern.png",
+      "illustrations": [],
+      "subjectIds": ["SUBJECT-SEBASTIAN-SOLENNE"],
+      "relatedOrganizationIds": ["ORG-RADIANT-PATH", "ORG-CONGREGATION-OF-THE-UNVEILED"],
+      "relatedAnomalyIds": [],
+      "relatedLocationIds": [],
+      "relatedCaseIds": []
     }
   ],
   "locationCategories": [

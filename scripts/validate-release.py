@@ -44,7 +44,8 @@ if archive:
 
     expected_anomaly_ids = {
         "CONFIG-ANOMALY-001", "CONFIG-ANOMALY-002", "CONFIG-ANOMALY-003",
-        "CONFIG-ANOMALY-004", "CONFIG-ANOMALY-005", "CONFIG-ANOMALY-006"
+        "CONFIG-ANOMALY-004", "CONFIG-ANOMALY-005", "CONFIG-ANOMALY-006",
+        "CONFIG-ANOMALY-007"
     }
     if set(anomalies) != expected_anomaly_ids:
         errors.append("archive.json: unexpected anomaly record set")
@@ -138,6 +139,9 @@ if archive:
         for related_anomaly_id in anomaly.get("relatedAnomalyIds", []):
             if related_anomaly_id not in anomalies:
                 errors.append(f"{anomaly['id']}: unknown related anomaly {related_anomaly_id}")
+        for org_id in anomaly.get("relatedOrganizationIds", []):
+            if org_id not in subjects:
+                errors.append(f"{anomaly['id']}: unknown related organization {org_id}")
         for illustration in anomaly.get("illustrations", []):
             asset = illustration.get("asset")
             if not asset or not (ROOT / asset).is_file():

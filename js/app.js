@@ -500,6 +500,12 @@
         ? `<a class="relation-link" href="#/case/${encodeURIComponent(caseRecord.id)}">${escapeHtml(caseRecord.title)} — ${escapeHtml(caseRecord.id)}</a>`
         : "";
     }).join("");
+    const organizationLinks = (item.relatedOrganizationIds || []).map(orgId => {
+      const organization = (archive.subjects || []).find(record => record.id === orgId);
+      return organization
+        ? `<a class="relation-link" href="#/dossier/${encodeURIComponent(organization.id)}">${escapeHtml(organization.name)}</a>`
+        : "";
+    }).join("");
 
     return `
       <a class="detail-back case-detail-back" href="#/cases">Back to Case Files</a>
@@ -736,7 +742,13 @@
     const existingSubjectLink = subjectLink
       ? `<a class="relation-link" href="#/dossier/${encodeURIComponent(subjectLink.id)}">${escapeHtml(subjectLink.name)}</a>`
       : "";
-    const links = `${subjectLinks}${existingSubjectLink}${anomalyLinks}${locationLinks}${caseLinks}`;
+    const organizationLinks = (item.relatedOrganizationIds || []).map(orgId => {
+      const organization = (archive.subjects || []).find(record => record.id === orgId);
+      return organization
+        ? `<a class="relation-link" href="#/dossier/${encodeURIComponent(organization.id)}">${escapeHtml(organization.name)}</a>`
+        : "";
+    }).join("");
+    const links = `${subjectLinks}${existingSubjectLink}${organizationLinks}${anomalyLinks}${locationLinks}${caseLinks}`;
 
     return links
       ? `<section class="anomaly-copy-section"><h2>Related Records</h2><div class="relation-list" aria-label="Related anomaly records">${links}</div></section>`
@@ -767,6 +779,9 @@
     `).join("");
 
     const unresolved = (item.unresolvedQuestions || []).map(entry =>
+      `<li>${escapeHtml(entry)}</li>`
+    ).join("");
+    const unverifiedAssociations = (item.unverifiedAssociations || []).map(entry =>
       `<li>${escapeHtml(entry)}</li>`
     ).join("");
 
@@ -802,6 +817,7 @@
           ${item.illustratedReconstruction ? `<section class="anomaly-copy-section"><h2>Illustrated Incident Reconstruction</h2><p>${escapeHtml(item.illustratedReconstruction)}</p></section>` : ""}
           ${interests.length ? `<section class="anomaly-copy-section"><h2>Investigative Interests</h2><ul>${interests}</ul></section>` : ""}
           ${unresolved.length ? `<section class="anomaly-copy-section"><h2>Unresolved Questions</h2><ul>${unresolved}</ul></section>` : ""}
+          ${unverifiedAssociations.length ? `<section class="anomaly-copy-section"><h2>Direct Associations — Unverified</h2><ul>${unverifiedAssociations}</ul></section>` : ""}
           ${illustrations}
           ${item.annotation ? `<section class="anomaly-copy-section anomaly-annotation"><h2>Cameron's Annotation</h2><p>${escapeHtml(item.annotation).replace(/\n/g, "<br>")}</p></section>` : ""}
           ${anomalyRelationshipLinks(item)}

@@ -428,6 +428,17 @@
       "bytes": 2460716,
       "sha256": "88CCB128F19AC6B28751BDA8EB151BB0B03891AD689B31037B0C927CC4D11E79",
       "usage": ["anomaly-gallery", "incident-reconstruction"]
+    },
+    {
+      "id": "ANOM-007",
+      "path": "assets/anomalies/spiritual-authority-pattern.png",
+      "category": "anomaly-incident",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2526235,
+      "sha256": "D7E5B0B7E7BD2914A8057C1FFCB8E79DED423F7B5B0D87549ABF1D11E628E005",
+      "usage": ["anomaly-thumbnail", "incident-reconstruction"]
     }
   ]
 }
