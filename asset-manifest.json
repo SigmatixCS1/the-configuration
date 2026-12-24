@@ -478,6 +478,58 @@
       "bytes": 2777232,
       "sha256": "E3A8BD98733A843CACA03D14B30E758A9F7A2DA7858AFCA6B5C65A107186123A",
       "usage": ["case-detail"]
+    },
+    {
+      "id": "ANIM-MADDOX",
+      "path": "assets/animations/maddox-bentley.optimized.mp4",
+      "category": "animation",
+      "format": "MP4 / H.264",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 10,
+      "audio": false,
+      "bytes": 2217045,
+      "sha256": "EF18DE6F1113D105A1970D12D230BB68FF64DFF68594F6FFE72ED52C5688C336",
+      "usage": ["character-dossier"]
+    },
+    {
+      "id": "ANIM-KAIDEN",
+      "path": "assets/animations/kaiden-mateo.optimized.mp4",
+      "category": "animation",
+      "format": "MP4 / H.264",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 10,
+      "audio": false,
+      "bytes": 3180775,
+      "sha256": "91263893938DEDB6E7FC483D08C8C0A5325D273F00B3CDE690BB6F0A42534625",
+      "usage": ["character-dossier"]
+    },
+    {
+      "id": "ANIM-ROMAN",
+      "path": "assets/animations/roman-aster.optimized.mp4",
+      "category": "animation",
+      "format": "MP4 / H.264",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 10,
+      "audio": false,
+      "bytes": 2734657,
+      "sha256": "AA95CAE1182DFAC5FBD60565CF6948F95892CD7FEF60ABAE6C0E00811CCB462C",
+      "usage": ["human-anomaly-dossier"]
+    },
+    {
+      "id": "ANIM-STEVEN",
+      "path": "assets/animations/steven-rinn.optimized.mp4",
+      "category": "animation",
+      "format": "MP4 / H.264",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 10,
+      "audio": false,
+      "bytes": 2562978,
+      "sha256": "89B34CE7CC2E40DCE614809D072CDFEE827B6C456A2638266A36E00558E80A38",
+      "usage": ["human-anomaly-dossier"]
     }
   ]
 }

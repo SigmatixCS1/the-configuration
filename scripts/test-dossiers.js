@@ -8,14 +8,14 @@ const root = path.resolve(__dirname, "..");
 const source = fs.readFileSync(path.join(root, "js", "app.js"), "utf8");
 const archive = JSON.parse(fs.readFileSync(path.join(root, "data", "archive.json"), "utf8"));
 
-async function renderDossier(data, id) {
+async function renderDossier(data, id, type = "dossier") {
   const app = {
     innerHTML: "",
     querySelector: () => ({ addEventListener() {} }),
     querySelectorAll: () => []
   };
   const window = {
-    location: { hash: `#/dossier/${id}` },
+    location: { hash: `#/${type}/${id}` },
     matchMedia: () => ({ matches: false, addEventListener() {} }),
     addEventListener() {}
   };
@@ -66,5 +66,23 @@ test("profiles and personal notes can coexist for people and organizations", asy
     const html = await renderDossier(data, subject.id);
     assert.equal(occurrences(html, subject.profile), 1);
     assert.equal(occurrences(html, subject.personalNotes), 1);
+  }
+});
+
+test("character animations use the existing portraits as posters only on detail pages", async () => {
+  const records = [
+    ["dossier", "PERSON-MADDOX-BENTLEY", "maddox-bentley"],
+    ["dossier", "PERSON-KAIDEN-MATEO", "kaiden-mateo"],
+    ["anomaly", "CONFIG-ANOMALY-003", "steven-rinn"],
+    ["anomaly", "CONFIG-ANOMALY-004", "roman-aster"]
+  ];
+  for (const [type, id, name] of records) {
+    const html = await renderDossier(archive, id, type);
+    assert.match(html, new RegExp(`data-animation="assets/animations/${name}\\.optimized\\.mp4"`));
+    assert.match(html, new RegExp(`poster="assets/characters/${name}\\.png"`));
+  }
+  for (const section of ["dossiers", "anomalies"]) {
+    const html = await renderDossier(archive, "", section);
+    assert.doesNotMatch(html, /<video\b/);
   }
 });

@@ -39,6 +39,8 @@ if archive:
         archive.get("archive", {}).get("coverAnimation"),
         archive.get("archive", {}).get("caseBannerAnimation"),
         *(record.get("animation") for record in archive.get("cases", [])),
+        *(record.get("animation") for record in archive.get("subjects", [])),
+        *(record.get("animation") for record in archive.get("anomalies", [])),
     ]
     manifest_paths = {asset["path"] for asset in (manifest or {}).get("assets", [])}
     for animation in filter(None, animation_paths):

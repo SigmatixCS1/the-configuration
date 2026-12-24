@@ -97,7 +97,7 @@ Use hash routes or query parameters during the initial static deployment if they
 
 ### Living artwork
 
-Optional animation paths in archive data enhance the home cover, case banner, and case detail artwork. The renderer retains the original image as accessible fallback and uses silent H.264 MP4 derivatives. Motion is controlled by a locally stored preference, defaulting to the device's reduced-motion setting. Videos load when visible and pause outside the viewport or when the document is hidden. Animation masters containing audio remain local and are excluded from Git.
+Optional animation paths in archive data enhance the home cover, case banner, case detail artwork, and selected character or human anomaly dossiers. Directory thumbnails stay static. The renderer retains the original image as accessible fallback and uses silent H.264 MP4 derivatives. Motion is controlled by a locally stored preference, defaulting to the device's reduced-motion setting. Videos load when visible, pause outside the viewport or when the document is hidden, and release their source when navigating away. Animation masters containing audio remain local and are excluded from Git.
 
 ## Validation
 

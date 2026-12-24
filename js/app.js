@@ -819,7 +819,7 @@
       <a class="detail-back anomaly-detail-back" href="#/anomalies">Back to Anomalies</a>
       <article class="anomaly-dossier ${item.category === "human" ? "anomaly-dossier--human" : "anomaly-dossier--incident"}" style="--anomaly-accent:${escapeHtml(accent)}">
         <header class="anomaly-dossier-header">
-          ${image ? `<div class="anomaly-detail-media">${imageHtml(image, item.name, "")}</div>` : ""}
+          ${image ? `<div class="anomaly-detail-media">${artworkHtml(image, item.name, "", item.animation)}</div>` : ""}
           <div class="anomaly-header-copy">
             <p class="anomaly-id">${escapeHtml(item.id)}</p>
             <p class="anomaly-category">${escapeHtml(item.category === "human" ? "Human anomaly" : "Incident anomaly")}</p>
@@ -969,7 +969,7 @@
     return `
       <a class="detail-back" href="#/${returnRoute}">${returnLabel}</a>
       <div class="detail-layout dossier-layout">
-        <div class="detail-media dossier-media">${imageHtml(item.portrait, item.name, "")}</div>
+        <div class="detail-media dossier-media">${artworkHtml(item.portrait, item.name, "", item.animation)}</div>
         <article class="detail-body">
           <span class="tag">${escapeHtml(recordLabel)}</span>
           <p class="eyebrow">Dossier record</p>
@@ -1168,7 +1168,13 @@
   function stopArtwork() {
     if (artworkObserver) artworkObserver.disconnect();
     artworkObserver = null;
-    app.querySelectorAll(".animated-artwork__video").forEach(video => video.pause());
+    app.querySelectorAll(".animated-artwork__video").forEach(video => {
+      video.pause();
+      if (video.hasAttribute("src")) {
+        video.removeAttribute("src");
+        video.load();
+      }
+    });
   }
 
   function refreshArtwork() {

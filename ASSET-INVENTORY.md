@@ -2,7 +2,7 @@
 
 ## Summary
 
-The current asset library contains one branding image, eight character portraits, four organization/leadership images, fifteen location images, two atlas maps, three case archive images, six anomaly illustrations, one evidence image, and three silent animation derivatives. All paths are relative to the repository root.
+The current asset library contains one branding image, eight character portraits, four organization/leadership images, fifteen location images, two atlas maps, three case archive images, six anomaly illustrations, one evidence image, and seven silent animation derivatives. All paths are relative to the repository root.
 
 ## Inventory
 
@@ -51,8 +51,12 @@ The current asset library contains one branding image, eight character portraits
 | ANIM-COVER | `assets/animations/configuration-cover.optimized.mp4` | Title animation | MP4 / H.264 | 1280 x 720 | 1,916,786 bytes | `8A4B6F0AA7A49E94D33BFC2B5126A97D7B96BD51DB7902F14683CB9FB5F102B4` |
 | ANIM-CASE-BANNER | `assets/animations/case-archive-banner.optimized.mp4` | Case archive animation | MP4 / H.264 | 1280 x 720 | 2,797,969 bytes | `C9DA4CFB4176C736B2655BBF158D72D8B32403651DE816262FCFF457E97360D6` |
 | ANIM-CASE-001 | `assets/animations/case-001-radiant-path.optimized.mp4` | Case detail animation | MP4 / H.264 | 1280 x 720 | 2,777,232 bytes | `E3A8BD98733A843CACA03D14B30E758A9F7A2DA7858AFCA6B5C65A107186123A` |
+| ANIM-MADDOX | `assets/animations/maddox-bentley.optimized.mp4` | Character dossier animation | MP4 / H.264 | 1280 x 720 | 2,217,045 bytes | `EF18DE6F1113D105A1970D12D230BB68FF64DFF68594F6FFE72ED52C5688C336` |
+| ANIM-KAIDEN | `assets/animations/kaiden-mateo.optimized.mp4` | Character dossier animation | MP4 / H.264 | 1280 x 720 | 3,180,775 bytes | `91263893938DEDB6E7FC483D08C8C0A5325D273F00B3CDE690BB6F0A42534625` |
+| ANIM-ROMAN | `assets/animations/roman-aster.optimized.mp4` | Human anomaly dossier animation | MP4 / H.264 | 1280 x 720 | 2,734,657 bytes | `AA95CAE1182DFAC5FBD60565CF6948F95892CD7FEF60ABAE6C0E00811CCB462C` |
+| ANIM-STEVEN | `assets/animations/steven-rinn.optimized.mp4` | Human anomaly dossier animation | MP4 / H.264 | 1280 x 720 | 2,562,978 bytes | `89B34CE7CC2E40DCE614809D072CDFEE827B6C456A2638266A36E00558E80A38` |
 
-The three published animations are 10 seconds at 24 fps and have no audio streams. Their supplied 1920 x 1080 H.264/AAC source files are preserved locally and excluded from Git because they contain audio: `configuration-cover.mp4` (9,415,475 bytes), `case-archive-banner.mp4` (12,276,301 bytes), and `case-001-radiant-path.mp4` (12,550,566 bytes). The existing PNG posters remain unchanged.
+The seven production animations are 10 seconds at 24 fps and have no audio streams. Their supplied 1920 x 1080 H.264/AAC source files are preserved locally and excluded from Git because they contain audio: `configuration-cover.mp4` (9,415,475 bytes), `case-archive-banner.mp4` (12,276,301 bytes), `case-001-radiant-path.mp4` (12,550,566 bytes), `maddox-bentley.mp4` (10,080,747 bytes), `kaiden-mateo.mp4` (13,105,811 bytes), `roman-aster.mp4` (12,494,444 bytes), and `steven-rinn.mp4` (11,503,740 bytes). The existing PNG posters remain unchanged.
 
 ## Intended usage
 
@@ -63,6 +67,8 @@ The three published animations are 10 seconds at 24 fps and have no audio stream
 - `CHAR-004`: Moth dossier portrait.
 - `CHAR-005`: Maddox Bentley dossier portrait.
 - `CHAR-006`: Kaiden Mateo dossier portrait.
+- `ANIM-MADDOX` and `ANIM-KAIDEN`: character dossier portraits.
+- `ANIM-ROMAN` and `ANIM-STEVEN`: existing human anomaly dossier portraits.
 - `ORG-001`: Radiant Path organization dossier artwork.
 - `ORG-002`: The Hex Collective organization dossier artwork.
 - `EV-RM11-E001`: first evidence item for Room 11, retaining the supplied `RM11-E001` identifier.
