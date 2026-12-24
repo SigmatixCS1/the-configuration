@@ -329,6 +329,105 @@
       "bytes": 2645453,
       "sha256": "9CA475FBAE920D44EC577905206EFEBF2BDEDBE500A86077E59BC0EDEE8E9D6C",
       "usage": ["case-detail"]
+    },
+    {
+      "id": "ORG-003",
+      "path": "assets/organizations/congregation-of-the-unveiled.png",
+      "category": "organization",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3172562,
+      "sha256": "43F718616A46EE7E97C4C9DE8E3F7281A1CAEA66383C7B14362B58E4E5A445AA",
+      "usage": ["organization-dossier", "dossier-list"]
+    },
+    {
+      "id": "LEAD-001",
+      "path": "assets/organizations/everest.png",
+      "category": "leadership",
+      "format": "PNG",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 3354212,
+      "sha256": "65DF074C95CAE0B51B21783C530DD22C827ABDD884866F2C563C2BE0D806253E",
+      "usage": ["organization-leadership"]
+    },
+    {
+      "id": "CHAR-007",
+      "path": "assets/characters/steven-rinn.png",
+      "category": "character",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2450282,
+      "sha256": "A2A657714AF7E4BDE97E833DA68F52DC99BBC34F132800DDA5B37954044BFFDA",
+      "usage": ["anomaly-portrait", "character-reference"]
+    },
+    {
+      "id": "CHAR-008",
+      "path": "assets/characters/roman-aster.png",
+      "category": "character",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2423096,
+      "sha256": "4E95955BCF696A5FD5973D182083E91FEF944BF3B7676627AE0419D15009C4F6",
+      "usage": ["anomaly-portrait", "character-reference"]
+    },
+    {
+      "id": "ANOM-005A",
+      "path": "assets/anomalies/cafe-chaos-manifestation.png",
+      "category": "anomaly-incident",
+      "format": "PNG",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2239505,
+      "sha256": "A72D2504A561AD947A9673A1387528F84C65D94664249C2E744144DB8F184CDB",
+      "usage": ["anomaly-gallery", "incident-reconstruction"]
+    },
+    {
+      "id": "ANOM-005B",
+      "path": "assets/anomalies/cafe-distorted-perception.png",
+      "category": "anomaly-incident",
+      "format": "PNG",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2443397,
+      "sha256": "BB4D2AF423663EBB2BDC352E86D4D1B99165EE88A91DE75DBB17E62D9228BE95",
+      "usage": ["anomaly-thumbnail", "anomaly-gallery", "incident-reconstruction"]
+    },
+    {
+      "id": "ANOM-005C",
+      "path": "assets/anomalies/cafe-broken-glass.png",
+      "category": "anomaly-incident",
+      "format": "PNG",
+      "width": 1060,
+      "height": 1484,
+      "bytes": 2429107,
+      "sha256": "B95714C5BF71C074027205B0B0DD9D92F5EC9CBBADDC1DB97DCB17FC11DA9FC1",
+      "usage": ["anomaly-gallery", "incident-reconstruction"]
+    },
+    {
+      "id": "ANOM-005D",
+      "path": "assets/anomalies/cafe-psychic-restraint.png",
+      "category": "anomaly-incident",
+      "format": "PNG",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2359384,
+      "sha256": "392148CA1F09FC03BEF021DEC63A7AE4AC5FD2DFF20FBDF23F87B79D2126A8F5",
+      "usage": ["anomaly-gallery", "incident-reconstruction"]
+    },
+    {
+      "id": "ANOM-005E",
+      "path": "assets/anomalies/cafe-emotional-break.png",
+      "category": "anomaly-incident",
+      "format": "PNG",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 2460716,
+      "sha256": "88CCB128F19AC6B28751BDA8EB151BB0B03891AD689B31037B0C927CC4D11E79",
+      "usage": ["anomaly-gallery", "incident-reconstruction"]
     }
   ]
 }

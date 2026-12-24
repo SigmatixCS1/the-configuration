@@ -38,8 +38,16 @@ if archive:
     subjects = {record["id"]: record for record in archive.get("subjects", [])}
     evidence = {record["id"]: record for record in archive.get("evidence", [])}
     cases = {record["id"]: record for record in archive.get("cases", [])}
+    anomalies = {record["id"]: record for record in archive.get("anomalies", [])}
     locations = {record["id"]: record for record in archive.get("locations", [])}
     location_categories = {record["id"]: record for record in archive.get("locationCategories", [])}
+
+    expected_anomaly_ids = {
+        "CONFIG-ANOMALY-001", "CONFIG-ANOMALY-002", "CONFIG-ANOMALY-003",
+        "CONFIG-ANOMALY-004", "CONFIG-ANOMALY-005", "CONFIG-ANOMALY-006"
+    }
+    if set(anomalies) != expected_anomaly_ids:
+        errors.append("archive.json: unexpected anomaly record set")
 
     expected_cases = {"CONFIG-CASE-001", "CONFIG-CASE-002"}
     if set(cases) != expected_cases:
@@ -75,6 +83,13 @@ if archive:
     radiant_path = subjects.get("ORG-RADIANT-PATH")
     if not radiant_path or radiant_path.get("kind") != "organization":
         errors.append("ORG-RADIANT-PATH: expected organization classification")
+    congregation = subjects.get("ORG-CONGREGATION-OF-THE-UNVEILED")
+    if not congregation or congregation.get("kind") != "organization":
+        errors.append("ORG-CONGREGATION-OF-THE-UNVEILED: expected organization classification")
+    if congregation:
+        leader_portrait = congregation.get("leaderPortrait")
+        if not leader_portrait or not (ROOT / leader_portrait).is_file():
+            errors.append(f"ORG-CONGREGATION-OF-THE-UNVEILED: missing Everest portrait {leader_portrait}")
     maddox = subjects.get("PERSON-MADDOX-BENTLEY")
     if not maddox or maddox.get("kind") != "person":
         errors.append("PERSON-MADDOX-BENTLEY: expected person classification")
@@ -101,6 +116,32 @@ if archive:
             errors.append("SUBJECT-CAMERON-LINDELL: missing approved character relations")
     if sebastian and "ORG-RADIANT-PATH" not in sebastian.get("relatedIds", []):
         errors.append("SUBJECT-SEBASTIAN-SOLENNE: missing Radiant Path relation")
+
+    for anomaly in anomalies.values():
+        portrait = anomaly.get("portrait")
+        if portrait and not (ROOT / portrait).is_file():
+            errors.append(f"{anomaly['id']}: missing anomaly portrait {portrait}")
+        thumbnail = anomaly.get("mainThumbnail")
+        if thumbnail and not (ROOT / thumbnail).is_file():
+            errors.append(f"{anomaly['id']}: missing anomaly thumbnail {thumbnail}")
+        if anomaly.get("subjectId") and anomaly["subjectId"] not in subjects:
+            errors.append(f"{anomaly['id']}: unknown subject {anomaly['subjectId']}")
+        for subject_id in anomaly.get("subjectIds", []):
+            if subject_id not in subjects:
+                errors.append(f"{anomaly['id']}: unknown subject {subject_id}")
+        for location_id in anomaly.get("relatedLocationIds", []):
+            if location_id not in locations:
+                errors.append(f"{anomaly['id']}: unknown related location {location_id}")
+        for case_id in anomaly.get("relatedCaseIds", []):
+            if case_id not in cases:
+                errors.append(f"{anomaly['id']}: unknown related case {case_id}")
+        for related_anomaly_id in anomaly.get("relatedAnomalyIds", []):
+            if related_anomaly_id not in anomalies:
+                errors.append(f"{anomaly['id']}: unknown related anomaly {related_anomaly_id}")
+        for illustration in anomaly.get("illustrations", []):
+            asset = illustration.get("asset")
+            if not asset or not (ROOT / asset).is_file():
+                errors.append(f"{anomaly['id']}: missing anomaly illustration {asset}")
 
     for case_record in cases.values():
         artwork = case_record.get("artwork")
@@ -188,6 +229,7 @@ required_routes = [
     '"organizations"',
     '"dossier"',
     '"case"',
+    '"anomaly"',
     '"location"',
     '"atlas"',
     '"cases"',

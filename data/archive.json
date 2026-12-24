@@ -155,6 +155,42 @@
       ],
       "evidenceIds": [],
       "relatedIds": []
+    },
+    {
+      "id": "ORG-CONGREGATION-OF-THE-UNVEILED",
+      "name": "The Congregation of the Unveiled",
+      "kind": "organization",
+      "classification": "Religious Institution / Occult Organization",
+      "summary": "A religious institution operating within Alderbridge's Old Lantern District.",
+      "description": "The Congregation of the Unveiled is a religious institution operating within Alderbridge's Old Lantern District. Its immaculate architecture and technologically enhanced sanctuary distinguish it from the surrounding neighborhoods.\n\nThe congregation promotes spiritual enlightenment through the pursuit of absolute truth, offering guidance to individuals struggling with uncertainty, personal conflict, grief and questions concerning their future.\n\nIts spiritual authority is a mysterious figure known exclusively as Everest, the Oracle of Certainty.\n\nEverest's teachings emphasize the limitations of ordinary human perception and the possibility of attaining a higher understanding of reality.",
+      "spiritualLeader": "Everest",
+      "leaderTitle": "The Oracle of Certainty",
+      "leaderPortrait": "assets/organizations/everest.png",
+      "leaderProfile": "Everest is the congregation's primary spiritual authority. His true identity, origin and history remain unverified.\n\nHe presents himself as a calm, knowledgeable and compassionate guide capable of illuminating truths that others cannot perceive.\n\nReports suggest that Everest possesses unusually detailed knowledge of personal circumstances and events that would ordinarily be inaccessible to him.\n\nWhether these abilities are supernatural, technological or psychological remains undetermined.",
+      "publicDoctrine": "Where uncertainty ends, enlightenment begins.",
+      "location": "Old Lantern District, Alderbridge",
+      "status": "Active",
+      "anomalousActivity": "Suspected",
+      "frequentedFor": [
+        "Religious services and spiritual instruction.",
+        "Private consultations with Everest.",
+        "Philosophical discussions concerning truth and consciousness.",
+        "Guidance during personal and existential crises.",
+        "Interpretation of dreams and unexplained experiences.",
+        "Ceremonial gatherings and occult teachings."
+      ],
+      "personalNotes": "The congregation's public presentation is almost excessively pristine. Nothing about the institution immediately suggests criminal activity.\n\nEverest is another matter entirely.\n\nSeveral accounts suggest that he can provide information of remarkable accuracy. What concerns me is not necessarily the information itself, but the interpretations his followers adopt after receiving it.\n\nThere appears to be a progressive deterioration in independent judgment among certain members. They increasingly defer to Everest when interpreting personal relationships, emotional experiences and significant life decisions.\n\nI haven't established that Everest is lying.\n\nI have established that believing him may carry consequences.\n\nFurther investigation required.",
+      "workingDesignation": "Epistemic Inversion",
+      "suspectedPhenomena": [
+        "Unverified precognitive knowledge.",
+        "Unexplained access to personal information.",
+        "Alterations in perception and interpretation.",
+        "Psychological dependency on spiritual authority.",
+        "Possible interaction between arcane phenomena and holographic technology."
+      ],
+      "portrait": "assets/organizations/congregation-of-the-unveiled.png",
+      "evidenceIds": [],
+      "relatedIds": []
     }
   ],
   "evidence": [
@@ -246,7 +282,178 @@
   ],
   "timeline": [],
   "connections": [],
-  "anomalies": [],
+  "anomalies": [
+    {
+      "id": "CONFIG-ANOMALY-001",
+      "name": "Kaiden Mateo",
+      "category": "human",
+      "classification": "Human / Psychic Anomaly",
+      "workingDesignation": "Conscious Chaos",
+      "status": "Active Investigation",
+      "investigator": "Cameron Lindell",
+      "associatedIncident": "The Alderbridge Café Incident",
+      "summary": "Kaiden Mateo is associated with an unusual incident involving a distressed woman in an Alderbridge café. Certain recordings appear to contain irregular dark visual forms that warrant further examination.\n\nHis precise capabilities and their relationship to the incident remain undetermined.",
+      "investigativeInterests": [
+        "Unusual visual phenomena.",
+        "Possible alterations in perception.",
+        "Relationship between psychological distress and anomalous manifestation.",
+        "Connections to other individuals displaying extraordinary capabilities."
+      ],
+      "annotation": "There is something unusual about Mateo. Whether the irregularities in the footage originate from him, the recording equipment or something else remains to be established.\n\nI would prefer evidence before assigning him a mechanism.",
+      "portrait": "assets/characters/kaiden-mateo.png",
+      "subjectId": "PERSON-KAIDEN-MATEO",
+      "accent": "#FF334F",
+      "relatedAnomalyIds": ["CONFIG-ANOMALY-005"],
+      "relatedLocationIds": [],
+      "relatedCaseIds": []
+    },
+    {
+      "id": "CONFIG-ANOMALY-002",
+      "name": "Maddox Bentley",
+      "category": "human",
+      "classification": "Human / Physical Anomaly",
+      "workingDesignation": "Grounded Channeling",
+      "status": "Preliminary Assessment",
+      "investigator": "Cameron Lindell",
+      "summary": "Maddox Bentley has demonstrated unusually precise physical responses and an exceptional awareness of his surroundings.\n\nHe is an established personal associate of mine and has provided useful investigative material concerning Sebastian Solenne.\n\nThere are aspects of his capabilities that he has not disclosed.",
+      "investigativeInterests": [
+        "Coordination and environmental awareness.",
+        "Possible anomalous interaction with physical objects.",
+        "Precision under pressure.",
+        "Connections with Kaiden Mateo and Sebastian Solenne."
+      ],
+      "annotation": "I've known Maddox long enough to recognize that he occasionally makes difficult things look remarkably simple.\n\nWhether that reflects experience, unusual ability or something he hasn't explained to me is another matter.\n\nBeing my friend does not exempt him from my curiosity. It does, however, entitle him to his privacy.",
+      "portrait": "assets/characters/maddox-bentley.png",
+      "subjectId": "PERSON-MADDOX-BENTLEY",
+      "accent": "#E9BD66",
+      "relatedAnomalyIds": ["CONFIG-ANOMALY-005"],
+      "relatedLocationIds": [],
+      "relatedCaseIds": ["CONFIG-CASE-002"]
+    },
+    {
+      "id": "CONFIG-ANOMALY-003",
+      "name": "Steven Rinn",
+      "category": "human",
+      "classification": "Human / Technological Anomaly",
+      "workingDesignation": "Cyberpathy",
+      "status": "Preliminary Assessment",
+      "investigator": "Cameron Lindell",
+      "age": 32,
+      "summary": "Steven Rinn is an independent researcher associated with advanced technological systems and unconventional methods of interpreting digital infrastructure.\n\nHis apparent sensitivity to hidden system relationships warrants further investigation.",
+      "investigativeInterests": [
+        "Human interaction with digital systems.",
+        "Recognition of hidden dependencies and feedback loops.",
+        "Possible anomalous perception of network architecture.",
+        "Relationship between human cognition and artificial intelligence."
+      ],
+      "annotation": "Most people understand technology through the interfaces designed for them.\n\nRinn appears to approach it differently.\n\nI'm interested in determining whether he is exceptionally good at interpreting systems or whether he perceives something the rest of us cannot.",
+      "portrait": "assets/characters/steven-rinn.png",
+      "subjectId": null,
+      "accent": "#4AD7FF",
+      "relatedAnomalyIds": [],
+      "relatedLocationIds": [],
+      "relatedCaseIds": []
+    },
+    {
+      "id": "CONFIG-ANOMALY-004",
+      "name": "Roman Aster",
+      "category": "human",
+      "classification": "Human / Emotional Influence Anomaly",
+      "workingDesignation": "The Admiration Field",
+      "status": "Preliminary Assessment",
+      "investigator": "Cameron Lindell",
+      "associatedLocations": "The Glassward, Votive Commons, Peak Temple Nutrition.",
+      "associatedOrganization": "Votive Live.",
+      "summary": "Roman Aster is a prominent fitness and lifestyle personality whose public identity revolves around physical discipline, aspiration, visibility and audience engagement.\n\nThe relationship between his personal presence and the behavior of those around him warrants further investigation.",
+      "investigativeInterests": [
+        "Unusually intense audience engagement.",
+        "Emotional amplification.",
+        "Social influence and attention.",
+        "Possible interaction between personal presence and network behavior."
+      ],
+      "annotation": "A man who makes his living attracting attention is hardly unusual in Alderbridge.\n\nWhat interests me is whether the attention surrounding Roman Aster behaves differently from the attention surrounding everyone else.",
+      "portrait": "assets/characters/roman-aster.png",
+      "subjectId": null,
+      "accent": "#B76AFF",
+      "relatedAnomalyIds": [],
+      "relatedLocationIds": ["LOCATION-GLASSWARD", "LOCATION-VOTIVE-COMMONS"],
+      "relatedCaseIds": []
+    },
+    {
+      "id": "CONFIG-ANOMALY-005",
+      "name": "The Alderbridge Café Incident",
+      "category": "incident",
+      "classification": "Incident / Perceptual Anomaly",
+      "status": "Unresolved",
+      "investigator": "Cameron Lindell",
+      "sourceContinuity": "Reverse Mirror Issues One through Four.",
+      "associatedIndividuals": "Kaiden Mateo, Maddox Bentley, Sarah's mother.",
+      "summary": "A confrontation involving Kaiden Mateo and a distressed woman escalated into a public disturbance at an Alderbridge café.\n\nMaddox Bentley intervened before authorities arrived.\n\nSubsequent recordings circulated through Alderbridge's media networks, generating numerous conflicting interpretations.\n\nCertain visual irregularities within the recordings remain of investigative interest.",
+      "illustratedReconstruction": "The following images are thematic reconstructions of the incident, including subjective perception. They are not literal CCTV frames or independent proof of magical activity.",
+      "unresolvedQuestions": [
+        "What caused the visual irregularities?",
+        "Are they recording artifacts or anomalous manifestations?",
+        "What connects the woman to Kaiden Mateo?",
+        "Is the incident related to other reported phenomena?"
+      ],
+      "annotation": "Everyone seems to have an explanation for what happened in that café. Political intimidation. Religious hysteria. Harassment. A psychiatric emergency.\n\nNone of those explanations adequately addresses every irregularity in the footage.\n\nI'm less interested in what people believe they saw than in what the recordings actually contain.",
+      "mainThumbnail": "assets/anomalies/cafe-distorted-perception.png",
+      "illustrations": [
+        {
+          "title": "Anomalous manifestation",
+          "asset": "assets/anomalies/cafe-chaos-manifestation.png",
+          "alt": "Thematic reconstruction of anomalous dark forms and chaos during the Alderbridge café incident."
+        },
+        {
+          "title": "Distorted perception",
+          "asset": "assets/anomalies/cafe-distorted-perception.png",
+          "alt": "Thematic reconstruction of distorted visual perception during the Alderbridge café incident."
+        },
+        {
+          "title": "Physical escalation",
+          "asset": "assets/anomalies/cafe-broken-glass.png",
+          "alt": "Thematic reconstruction of physical escalation and broken glass in the Alderbridge café incident."
+        },
+        {
+          "title": "Perceived restraint",
+          "asset": "assets/anomalies/cafe-psychic-restraint.png",
+          "alt": "Thematic reconstruction of perceived psychic restraint during the Alderbridge café incident."
+        },
+        {
+          "title": "Emotional aftermath",
+          "asset": "assets/anomalies/cafe-emotional-break.png",
+          "alt": "Thematic reconstruction of the emotional aftermath of the Alderbridge café incident."
+        }
+      ],
+      "subjectIds": ["PERSON-KAIDEN-MATEO", "PERSON-MADDOX-BENTLEY"],
+      "relatedAnomalyIds": ["CONFIG-ANOMALY-006"],
+      "relatedLocationIds": [],
+      "relatedCaseIds": ["CONFIG-CASE-002"]
+    },
+    {
+      "id": "CONFIG-ANOMALY-006",
+      "name": "The St. Orison Incident",
+      "category": "incident",
+      "classification": "Incident / Recurring Perceptual Anomaly",
+      "status": "Under Investigation",
+      "investigator": "Cameron Lindell",
+      "sourceContinuity": "Reverse Mirror Issue Five — Both Brought Evidence.",
+      "associatedIndividuals": "Naomi Cross and Sarah's mother.",
+      "summary": "Following the circulation of the café footage, journalist Naomi Cross interviewed the woman involved in the original incident.\n\nDuring the encounter, Cross presented photographs associated with Kaiden Mateo and the earlier Vale protest.\n\nThe woman became increasingly distressed and subsequently attacked Cross, leaving the journalist with visible bruising.",
+      "investigativeInterests": [
+        "Recurrence of distress associated with the same historical events.",
+        "The relationship between recognition, memory and altered perception.",
+        "The possibility of a common psychological or anomalous mechanism connecting both incidents."
+      ],
+      "annotation": "The second incident is potentially more revealing than the first.\n\nMateo was not physically present, yet material associated with him appears to have preceded a comparable reaction.\n\nThe photographs may have triggered a traumatic memory. Alternatively, there may be another factor that has yet to be identified.\n\nNeither possibility should be dismissed.",
+      "mainThumbnail": null,
+      "illustrations": [],
+      "subjectIds": [],
+      "relatedAnomalyIds": ["CONFIG-ANOMALY-005"],
+      "relatedLocationIds": [],
+      "relatedCaseIds": []
+    }
+  ],
   "locationCategories": [
     { "id": "districts", "name": "Districts" },
     { "id": "transportation", "name": "Transportation" },

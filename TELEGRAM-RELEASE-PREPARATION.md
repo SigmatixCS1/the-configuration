@@ -19,8 +19,11 @@ The application uses repository-relative paths for HTML, CSS, JavaScript, JSON, 
 - `#/timeline`
 - `#/dossiers`
 - `#/dossier/<subject-id>`
+- `#/dossier/ORG-CONGREGATION-OF-THE-UNVEILED`
 - `#/cases`
 - `#/case/<case-id>`
+- `#/anomalies`
+- `#/anomaly/<anomaly-id>`
 - `#/atlas/<atlas-id>`
 - `#/evidence/<evidence-id>`
 - `#/connections`

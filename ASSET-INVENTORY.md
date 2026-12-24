@@ -2,7 +2,7 @@
 
 ## Summary
 
-The current asset library contains one branding image, six character portraits, two organization images, fifteen location images, two atlas maps, three case archive images, and one evidence image. All paths are relative to the repository root.
+The current asset library contains one branding image, eight character portraits, four organization/leadership images, fifteen location images, two atlas maps, three case archive images, five anomaly illustrations, and one evidence image. All paths are relative to the repository root.
 
 ## Inventory
 
@@ -38,6 +38,15 @@ The current asset library contains one branding image, six character portraits, 
 | CASE-BANNER | `assets/case-files/case-archive-banner.png` | Case archive / landing banner | PNG | 1536 x 1024 | 2,715,474 bytes | `D1E69894B23F88053CF9DDB4517678EB097966544182CC595C03B17F735EFDF7` |
 | CASE-001 | `assets/case-files/case-001-radiant-path.png` | Investigative case | PNG | 1536 x 1024 | 2,693,548 bytes | `8ADA86E1898A9549A635CDAE27E230E2E352F6B22B11447A7AA6792522519E3F` |
 | CASE-002 | `assets/case-files/case-002-maddox-connection.png` | Investigative case | PNG | 1536 x 1024 | 2,645,453 bytes | `9CA475FBAE920D44EC577905206EFEBF2BDEDBE500A86077E59BC0EDEE8E9D6C` |
+| ORG-003 | `assets/organizations/congregation-of-the-unveiled.png` | Organization / cathedral | PNG | 1536 x 1024 | 3,172,562 bytes | `43F718616A46EE7E97C4C9DE8E3F7281A1CAEA66383C7B14362B58E4E5A445AA` |
+| LEAD-001 | `assets/organizations/everest.png` | Organization leadership portrait | PNG | 1122 x 1402 | 3,354,212 bytes | `65DF074C95CAE0B51B21783C530DD22C827ABDD884866F2C563C2BE0D806253E` |
+| CHAR-007 | `assets/characters/steven-rinn.png` | Character portrait | PNG | 1536 x 1024 | 2,450,282 bytes | `A2A657714AF7E4BDE97E833DA68F52DC99BBC34F132800DDA5B37954044BFFDA` |
+| CHAR-008 | `assets/characters/roman-aster.png` | Character portrait | PNG | 1536 x 1024 | 2,423,096 bytes | `4E95955BCF696A5FD5973D182083E91FEF944BF3B7676627AE0419D15009C4F6` |
+| ANOM-005A | `assets/anomalies/cafe-chaos-manifestation.png` | Incident reconstruction | PNG | 1448 x 1086 | 2,239,505 bytes | `A72D2504A561AD947A9673A1387528F84C65D94664249C2E744144DB8F184CDB` |
+| ANOM-005B | `assets/anomalies/cafe-distorted-perception.png` | Incident reconstruction | PNG | 1448 x 1086 | 2,443,397 bytes | `BB4D2AF423663EBB2BDC352E86D4D1B99165EE88A91DE75DBB17E62D9228BE95` |
+| ANOM-005C | `assets/anomalies/cafe-broken-glass.png` | Incident reconstruction | PNG | 1060 x 1484 | 2,429,107 bytes | `B95714C5BF71C074027205B0B0DD9D92F5EC9CBBADDC1DB97DCB17FC11DA9FC1` |
+| ANOM-005D | `assets/anomalies/cafe-psychic-restraint.png` | Incident reconstruction | PNG | 1448 x 1086 | 2,359,384 bytes | `392148CA1F09FC03BEF021DEC63A7AE4AC5FD2DFF20FBDF23F87B79D2126A8F5` |
+| ANOM-005E | `assets/anomalies/cafe-emotional-break.png` | Incident reconstruction | PNG | 1448 x 1086 | 2,460,716 bytes | `88CCB128F19AC6B28751BDA8EB151BB0B03891AD689B31037B0C927CC4D11E79` |
 
 ## Intended usage
 
@@ -54,6 +63,8 @@ The current asset library contains one branding image, six character portraits, 
 - `CASE-BANNER`: The Configuration Case Files landing banner.
 - `CASE-001`: CONFIG-CASE-001 Radiant Path case detail artwork.
 - `CASE-002`: CONFIG-CASE-002 Maddox Connection case detail artwork.
+- `ORG-003`: Congregation of the Unveiled cathedral and organization dossier artwork.
+- `LEAD-001`: Everest leadership portrait within the Congregation of the Unveiled dossier.
 - `LOC-001` through `LOC-005`: Meridian Walk, Bridgeway, Alder Cascade, The Alderline, and Alderbridge Bus Network location dossiers.
 
 ## Asset rules

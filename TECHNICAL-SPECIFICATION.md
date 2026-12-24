@@ -153,6 +153,14 @@ Unapproved narrative details must remain unpopulated. Supplied Phase 4 character
 - Investigative cases use stable `CONFIG-CASE-*` IDs and direct `#/case/<id>` routes.
 - Existing `EV-RM11-E001` evidence remains authoritative and linked from CONFIG-CASE-001.
 - Case detail copy is rendered as searchable HTML, with verified and unresolved assessments visually distinguished only within the Case Files scope.
+
+## Phase 7 — Anomaly registry
+
+- The Anomalies section separates human and incident records while preserving the existing navigation route.
+- Human anomalies provide individually scoped accent colors and canonical subject links where an archive dossier exists.
+- The Alderbridge Café Incident renders five thematic PNG reconstructions and explicitly distinguishes them from recorded evidence.
+- The St. Orison Incident remains text-only and has no broken image placeholder.
+- Anomaly detail routes use `#/anomaly/<id>` and reciprocal links only to registered subjects, locations, cases and anomalies.
 - Public descriptions, visual descriptions, activity tags and map labels come from the approved Phase 5.2 dossier; author-only themes and private continuity remain outside the public application.
 
 ## Phase 3 release-preparation status

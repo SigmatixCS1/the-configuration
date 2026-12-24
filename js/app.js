@@ -659,6 +659,157 @@
     return `${pageHeading(eyebrow, title, records.length)}${content}`;
   }
 
+  function anomalyCard(item) {
+    const human = item.category === "human";
+    const image = item.portrait || item.mainThumbnail;
+    const accent = human ? (item.accent || "#E58C8C") : "#9A9A9A";
+    return `
+      <article class="card anomaly-card ${human ? "anomaly-card--human" : "anomaly-card--incident"}" style="--anomaly-accent:${escapeHtml(accent)}">
+        <a class="anomaly-card-button" href="#/anomaly/${encodeURIComponent(item.id)}">
+          ${image ? imageHtml(image, item.name, "anomaly-card-image") : `<div class="anomaly-card-text-mark" role="img" aria-label="Text-based anomaly record">TEXT<br>RECORD</div>`}
+          <div class="anomaly-card-copy">
+            <span class="anomaly-category">${escapeHtml(item.category === "human" ? "Human anomaly" : "Incident anomaly")}</span>
+            <span class="anomaly-id">${escapeHtml(item.id)}</span>
+            <h3>${escapeHtml(item.name)}</h3>
+            ${item.workingDesignation ? `<p class="anomaly-designation">${escapeHtml(item.workingDesignation)}</p>` : ""}
+            <p>${escapeHtml(item.status)}</p>
+          </div>
+        </a>
+      </article>
+    `;
+  }
+
+  function anomaliesPage() {
+    activeRoute = "anomalies";
+    const anomalies = archive.anomalies || [];
+    const human = anomalies.filter(item => item.category === "human");
+    const incidents = anomalies.filter(item => item.category === "incident");
+    const humanGrid = human.length
+      ? `<div class="anomaly-grid">${human.map(anomalyCard).join("")}</div>`
+      : emptyState("Human anomalies pending", "No approved human anomalies are registered.");
+    const incidentGrid = incidents.length
+      ? `<div class="anomaly-grid">${incidents.map(anomalyCard).join("")}</div>`
+      : emptyState("Incident anomalies pending", "No approved incident anomalies are registered.");
+
+    return `
+      ${pageHeading("Registry", "Anomalies", anomalies.length)}
+      <section class="anomaly-section" aria-labelledby="human-anomalies-heading">
+        <div class="section-heading"><h2 id="human-anomalies-heading">Human Anomalies</h2><span class="record-count">${human.length} records</span></div>
+        ${humanGrid}
+      </section>
+      <section class="anomaly-section" aria-labelledby="incident-anomalies-heading">
+        <div class="section-heading"><h2 id="incident-anomalies-heading">Incident Anomalies</h2><span class="record-count">${incidents.length} records</span></div>
+        ${incidentGrid}
+      </section>
+    `;
+  }
+
+  function anomalyRelationshipLinks(item) {
+    const subjectLinks = (item.subjectIds || []).map(subjectId => {
+      const subject = (archive.subjects || []).find(record => record.id === subjectId);
+      return subject
+        ? `<a class="relation-link" href="#/dossier/${encodeURIComponent(subject.id)}">${escapeHtml(subject.name)}</a>`
+        : "";
+    }).join("");
+
+    const anomalyLinks = (item.relatedAnomalyIds || []).map(anomalyId => {
+      const anomaly = (archive.anomalies || []).find(record => record.id === anomalyId);
+      return anomaly
+        ? `<a class="relation-link" href="#/anomaly/${encodeURIComponent(anomaly.id)}">${escapeHtml(anomaly.name)}</a>`
+        : "";
+    }).join("");
+    const locationLinks = (item.relatedLocationIds || []).map(locationId => {
+      const location = (archive.locations || []).find(record => record.id === locationId);
+      return location
+        ? `<a class="relation-link" href="#/location/${encodeURIComponent(location.id)}">${escapeHtml(location.name)}</a>`
+        : "";
+    }).join("");
+    const caseLinks = (item.relatedCaseIds || []).map(caseId => {
+      const caseRecord = (archive.cases || []).find(record => record.id === caseId);
+      return caseRecord
+        ? `<a class="relation-link" href="#/case/${encodeURIComponent(caseRecord.id)}">${escapeHtml(caseRecord.title)} — ${escapeHtml(caseRecord.id)}</a>`
+        : "";
+    }).join("");
+    const subjectLink = item.subjectId
+      ? (archive.subjects || []).find(record => record.id === item.subjectId)
+      : null;
+    const existingSubjectLink = subjectLink
+      ? `<a class="relation-link" href="#/dossier/${encodeURIComponent(subjectLink.id)}">${escapeHtml(subjectLink.name)}</a>`
+      : "";
+    const links = `${subjectLinks}${existingSubjectLink}${anomalyLinks}${locationLinks}${caseLinks}`;
+
+    return links
+      ? `<section class="anomaly-copy-section"><h2>Related Records</h2><div class="relation-list" aria-label="Related anomaly records">${links}</div></section>`
+      : "";
+  }
+
+  function anomalyDetailPage(id) {
+    activeRoute = "anomalies";
+    const item = (archive.anomalies || []).find(record => record.id === id);
+    if (!item) {
+      return `${pageHeading("Anomaly Registry", "Anomaly not found", null)}
+        ${emptyState("Record unavailable", "This anomaly route does not match an approved registry entry.")}`;
+    }
+
+    const accent = item.category === "human" ? item.accent : "#9A9A9A";
+    const interests = (item.investigativeInterests || []).map(entry =>
+      `<li>${escapeHtml(entry)}</li>`
+    ).join("");
+
+    const illustrations = (item.illustrations || []).map(entry => `
+      <figure class="anomaly-illustration">
+        ${imageHtml(entry.asset, entry.alt, "")}
+        <figcaption>
+          <strong>${escapeHtml(entry.title)}</strong>
+          <span>Thematic reconstruction; not CCTV evidence.</span>
+        </figcaption>
+      </figure>
+    `).join("");
+
+    const unresolved = (item.unresolvedQuestions || []).map(entry =>
+      `<li>${escapeHtml(entry)}</li>`
+    ).join("");
+
+    const image = item.category === "human"
+      ? item.portrait
+      : item.mainThumbnail;
+
+    return `
+      <a class="detail-back anomaly-detail-back" href="#/anomalies">Back to Anomalies</a>
+      <article class="anomaly-dossier ${item.category === "human" ? "anomaly-dossier--human" : "anomaly-dossier--incident"}" style="--anomaly-accent:${escapeHtml(accent)}">
+        <header class="anomaly-dossier-header">
+          ${image ? `<div class="anomaly-detail-media">${imageHtml(image, item.name, "")}</div>` : ""}
+          <div class="anomaly-header-copy">
+            <p class="anomaly-id">${escapeHtml(item.id)}</p>
+            <p class="anomaly-category">${escapeHtml(item.category === "human" ? "Human anomaly" : "Incident anomaly")}</p>
+            <h1>${escapeHtml(item.name)}</h1>
+            <dl class="dossier-metadata anomaly-metadata">
+              <div class="dossier-metadata__row"><dt>Classification</dt><dd>${escapeHtml(item.classification)}</dd></div>
+              ${item.workingDesignation ? `<div class="dossier-metadata__row"><dt>Working designation</dt><dd>${escapeHtml(item.workingDesignation)}</dd></div>` : ""}
+              <div class="dossier-metadata__row"><dt>Status</dt><dd>${escapeHtml(item.status)}</dd></div>
+              <div class="dossier-metadata__row"><dt>Investigator</dt><dd>${escapeHtml(item.investigator)}</dd></div>
+              ${item.age != null ? `<div class="dossier-metadata__row"><dt>Age</dt><dd>${escapeHtml(item.age)}</dd></div>` : ""}
+              ${item.associatedIncident ? `<div class="dossier-metadata__row"><dt>Associated incident</dt><dd>${escapeHtml(item.associatedIncident)}</dd></div>` : ""}
+              ${item.sourceContinuity ? `<div class="dossier-metadata__row"><dt>Source continuity</dt><dd>${escapeHtml(item.sourceContinuity)}</dd></div>` : ""}
+              ${item.associatedIndividuals ? `<div class="dossier-metadata__row"><dt>Associated individuals</dt><dd>${escapeHtml(item.associatedIndividuals)}</dd></div>` : ""}
+              ${item.associatedLocations ? `<div class="dossier-metadata__row"><dt>Associated locations</dt><dd>${escapeHtml(item.associatedLocations)}</dd></div>` : ""}
+              ${item.associatedOrganization ? `<div class="dossier-metadata__row"><dt>Associated organization</dt><dd>${escapeHtml(item.associatedOrganization)}</dd></div>` : ""}
+            </dl>
+          </div>
+        </header>
+        <div class="anomaly-document">
+          ${item.summary ? `<section class="anomaly-copy-section"><h2>Summary</h2><p>${escapeHtml(item.summary).replace(/\n/g, "<br>")}</p></section>` : ""}
+          ${item.illustratedReconstruction ? `<section class="anomaly-copy-section"><h2>Illustrated Incident Reconstruction</h2><p>${escapeHtml(item.illustratedReconstruction)}</p></section>` : ""}
+          ${interests.length ? `<section class="anomaly-copy-section"><h2>Investigative Interests</h2><ul>${interests}</ul></section>` : ""}
+          ${unresolved.length ? `<section class="anomaly-copy-section"><h2>Unresolved Questions</h2><ul>${unresolved}</ul></section>` : ""}
+          ${illustrations}
+          ${item.annotation ? `<section class="anomaly-copy-section anomaly-annotation"><h2>Cameron's Annotation</h2><p>${escapeHtml(item.annotation).replace(/\n/g, "<br>")}</p></section>` : ""}
+          ${anomalyRelationshipLinks(item)}
+        </div>
+      </article>
+    `;
+  }
+
   function dossierMetadataHtml(item) {
     const founder = item.founderId
       ? archive.subjects.find(record => record.id === item.founderId)
@@ -671,6 +822,10 @@
       item.knownAlias ? { label: "Known alias", value: item.knownAlias } : null,
       item.additionalAlias ? { label: "Additional alias", value: item.additionalAlias } : null,
       item.realName ? { label: "Real name", value: item.realName } : null,
+      item.spiritualLeader ? { label: "Spiritual leader", value: item.spiritualLeader } : null,
+      item.leaderTitle ? { label: "Title", value: item.leaderTitle } : null,
+      item.anomalousActivity ? { label: "Anomalous activity", value: item.anomalousActivity } : null,
+      item.workingDesignation ? { label: "Working designation", value: item.workingDesignation } : null,
       item.age != null ? { label: "Age", value: item.age } : null,
       item.height ? { label: "Height", value: item.height } : null,
       item.occupation ? { label: "Occupation", value: item.occupation } : null,
@@ -774,7 +929,40 @@
             ${item.descriptionLabel ? `<p class="dossier-section-label">${escapeHtml(item.descriptionLabel)}</p>` : ""}
             <p class="dossier-description">${escapeHtml(item.description)}</p>
           ` : ""}
-          ${dossierFieldNotesHtml(item)}
+          ${item.publicDoctrine ? `
+            <blockquote class="organization-doctrine">
+              <span>Public doctrine</span>
+              <p>${escapeHtml(item.publicDoctrine)}</p>
+            </blockquote>
+          ` : ""}
+          ${item.leaderPortrait ? `
+            <section class="organization-leadership" aria-label="Leadership profile">
+              <div class="leadership-portrait">${imageHtml(item.leaderPortrait, `${item.spiritualLeader} — ${item.leaderTitle}`, "")}</div>
+              <div class="leadership-copy">
+                <h2>${escapeHtml(item.spiritualLeader)} — ${escapeHtml(item.leaderTitle)}</h2>
+                ${item.leaderProfile ? `<p>${escapeHtml(item.leaderProfile).replace(/\n/g, "<br>")}</p>` : ""}
+              </div>
+            </section>
+          ` : ""}
+          ${item.frequentedFor && item.frequentedFor.length ? `
+            <section class="organization-frequented">
+              <h2>Frequented For</h2>
+              <ul>${item.frequentedFor.map(entry => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>
+            </section>
+          ` : ""}
+          ${item.personalNotes ? `
+            <details class="organization-investigation-notes">
+              <summary>Cameron Lindell — Personal Investigative Notes</summary>
+              <p>${escapeHtml(item.personalNotes).replace(/\n/g, "<br>")}</p>
+            </details>
+          ` : ""}
+          ${item.suspectedPhenomena && item.suspectedPhenomena.length ? `
+            <section class="organization-frequented organization-phenomena">
+              <h2>Suspected Anomalous Phenomena</h2>
+              <ul>${item.suspectedPhenomena.map(entry => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>
+            </section>
+          ` : ""}
+          ${item.kind === "organization" ? "" : dossierFieldNotesHtml(item)}
           ${dossierRelatedLinksHtml(item)}
         </article>
       </div>
@@ -869,11 +1057,14 @@
       case "evidence":
         content = detailPage("evidence", parts[1] || "");
         break;
+      case "anomaly":
+        content = anomalyDetailPage(parts[1] || "");
+        break;
       case "connections":
         content = genericListPage("connections", "Connections", "Relationship map", "connections");
         break;
       case "anomalies":
-        content = genericListPage("anomalies", "Anomalies", "Unresolved observations", "anomalies");
+        content = anomaliesPage();
         break;
       case "locations":
         content = locationsPage();
