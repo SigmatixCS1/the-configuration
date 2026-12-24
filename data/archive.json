@@ -169,6 +169,81 @@
       "incidentIds": []
     }
   ],
+  "cases": [
+    {
+      "id": "CONFIG-CASE-001",
+      "title": "The Radiant Path Investigation",
+      "author": "Cameron Lindell",
+      "classification": "Anomalous Influence",
+      "status": "Open Investigation",
+      "source": "The Configuration — Issue One",
+      "location": "Radiant Path Integration House, The Glassward",
+      "primarySubjectIds": [
+        "SUBJECT-CAMERON-LINDELL",
+        "SUBJECT-MOTH",
+        "SUBJECT-SEBASTIAN-SOLENNE"
+      ],
+      "investigatorIntroduction": "I expected to leave Radiant Path with photographs and perhaps a better understanding of the inscriptions. I didn't expect to leave questioning the origin of my own emotions.",
+      "incidentSummary": "Following a meeting with Maddox Bentley, I consulted Moth concerning an unusual inscription found on Sebastian Solenne's prayer beads.\n\nMoth identified the inscription as a possible fragment of an occult working. She could not establish its complete structure, purpose or sequence.\n\nWe subsequently attended a Radiant Path session under the identities Bradford Pennywickle and Lily Water.\n\nThe session provided an opportunity to obtain additional photographic references of Solenne's jewelry.",
+      "fieldObservations": "During the session, Solenne appeared calm, attentive and professionally capable, although his concentration occasionally appeared to wander.\n\nMoth reported an outward pulse near his bracelet and inward currents converging upon the beads around his neck.\n\nShe reported that one of those currents originated from me.\n\nI experienced an unexpected sensation of gratitude toward Solenne. My reconstruction places that sensation within approximately four seconds of Moth's interruption of the session.\n\nThe two observations coincide. That does not establish causation.",
+      "verifiedEvidence": [
+        "Photographic references of Solenne's jewelry were obtained.",
+        "Participants were permitted to record themselves during the session.",
+        "Moth and I departed before the session concluded."
+      ],
+      "reportedObservations": [
+        "An outward energetic pulse near the bracelet.",
+        "Inward currents converging toward the necklace.",
+        "An unexpected emotional response experienced by me.",
+        "No corresponding outward current visible from Moth during her observation."
+      ],
+      "unresolvedFindings": [
+        "The complete meaning of the inscriptions.",
+        "The relationship between the bracelet and necklace.",
+        "The nature of the reported currents.",
+        "Whether Solenne knowingly controls the complete process.",
+        "Whether my emotional response resulted from external influence."
+      ],
+      "supplementaryObservation": "After returning to the lower district, Moth guided me through the completion of a small protective working following approximately five weeks of preparatory exercises.\n\nSeveral initial attempts produced no distinguishable result.\n\nWhen the verbal, numerical and physical components were coordinated successfully, I experienced a brief sensation of internal warmth.\n\nIts effectiveness, duration and reliability have not yet been established.",
+      "finalAnnotation": "The relief offered by Radiant Path may be genuine. That does not necessarily mean the experience is without an undisclosed cost.\n\nFurther investigation is required.",
+      "artwork": "assets/case-files/case-001-radiant-path.png",
+      "evidenceIds": ["EV-RM11-E001"],
+      "relatedCaseIds": ["CONFIG-CASE-002"],
+      "relatedSubjectIds": [
+        "SUBJECT-CAMERON-LINDELL",
+        "SUBJECT-MOTH",
+        "SUBJECT-SEBASTIAN-SOLENNE"
+      ]
+    },
+    {
+      "id": "CONFIG-CASE-002",
+      "title": "The Maddox Connection",
+      "author": "Cameron Lindell",
+      "classification": "Investigative Information Exchange",
+      "status": "Active Reference",
+      "source": "The Configuration — Issue One opening sequence",
+      "location": "Cameron's Lower Lantern office",
+      "chronology": "Earlier in the investigation timeline than CONFIG-CASE-001",
+      "primarySubjectIds": [
+        "SUBJECT-CAMERON-LINDELL",
+        "PERSON-MADDOX-BENTLEY",
+        "SUBJECT-SEBASTIAN-SOLENNE"
+      ],
+      "investigatorIntroduction": "Maddox has a habit of bringing me information without telling me what conclusion I should reach. An irritatingly sensible approach.",
+      "incidentSummary": "Following events at Crown Center, Maddox visited my office with photographic material concerning Sebastian Solenne's prayer beads.\n\nHe had arranged the material into three categories:\n\n- Verified information.\n- Observed anomalies.\n- Unanswered questions.\n\nHis photographs contained an unusual marking on the surface of one of the beads.\n\nThe available angles were insufficient to determine whether the inscription was complete or whether it formed part of a larger arrangement.\n\nI agreed to investigate the material further and report any meaningful findings.",
+      "personalAssessment": "Maddox and I have assisted one another on numerous occasions.\n\nThere are aspects of his work that he has not explained to me. I have my suspicions, but suspicion is not knowledge.\n\nI have no intention of treating his silence as evidence of wrongdoing.\n\nWhen he is ready to discuss those matters, I expect he will.",
+      "investigativeSignificance": "The material provided by Maddox initiated my inquiry into Sebastian Solenne's jewelry and ultimately led to the Radiant Path investigation.\n\nThe original source, purpose and complete mechanism of the inscriptions remain unresolved.",
+      "finalAnnotation": "Maddox brought me a collection of photographs and a handful of questions.\n\nI suspect the questions will prove considerably more difficult to put away than the photographs.",
+      "artwork": "assets/case-files/case-002-maddox-connection.png",
+      "evidenceIds": [],
+      "relatedCaseIds": ["CONFIG-CASE-001"],
+      "relatedSubjectIds": [
+        "SUBJECT-CAMERON-LINDELL",
+        "PERSON-MADDOX-BENTLEY",
+        "SUBJECT-SEBASTIAN-SOLENNE"
+      ]
+    }
+  ],
   "timeline": [],
   "connections": [],
   "anomalies": [],

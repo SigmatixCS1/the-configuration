@@ -146,6 +146,13 @@ Unapproved narrative details must remain unpopulated. Supplied Phase 4 character
 - Ten public Alderbridge location dossiers extend the existing `locations` collection without replacing Phase 5.1 records.
 - Two public labeled maps are stored in a separate `atlas` collection with direct `#/atlas/<id>` routes.
 - Atlas detail views preserve the complete 1536 x 1024 artwork with contained image rendering and no invented hotspots or trip-planning behavior.
+
+## Phase 6 — Investigative case archive
+
+- Case Files extend the existing evidence section without replacing image evidence.
+- Investigative cases use stable `CONFIG-CASE-*` IDs and direct `#/case/<id>` routes.
+- Existing `EV-RM11-E001` evidence remains authoritative and linked from CONFIG-CASE-001.
+- Case detail copy is rendered as searchable HTML, with verified and unresolved assessments visually distinguished only within the Case Files scope.
 - Public descriptions, visual descriptions, activity tags and map labels come from the approved Phase 5.2 dossier; author-only themes and private continuity remain outside the public application.
 
 ## Phase 3 release-preparation status

@@ -20,6 +20,8 @@ The application uses repository-relative paths for HTML, CSS, JavaScript, JSON, 
 - `#/dossiers`
 - `#/dossier/<subject-id>`
 - `#/cases`
+- `#/case/<case-id>`
+- `#/atlas/<atlas-id>`
 - `#/evidence/<evidence-id>`
 - `#/connections`
 - `#/anomalies`
@@ -48,6 +50,11 @@ For Maddox Bentley:
 For Kaiden Mateo:
 
 `https://<approved-deployment-url>/#/dossier/PERSON-KAIDEN-MATEO`
+
+For the approved investigative cases:
+
+- `https://<approved-deployment-url>/#/case/CONFIG-CASE-001`
+- `https://<approved-deployment-url>/#/case/CONFIG-CASE-002`
 
 Location direct routes use the `#/location/<location-id>` form, for example:
 

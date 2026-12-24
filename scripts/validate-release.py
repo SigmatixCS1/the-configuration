@@ -37,8 +37,13 @@ archive = read_json("data/archive.json")
 if archive:
     subjects = {record["id"]: record for record in archive.get("subjects", [])}
     evidence = {record["id"]: record for record in archive.get("evidence", [])}
+    cases = {record["id"]: record for record in archive.get("cases", [])}
     locations = {record["id"]: record for record in archive.get("locations", [])}
     location_categories = {record["id"]: record for record in archive.get("locationCategories", [])}
+
+    expected_cases = {"CONFIG-CASE-001", "CONFIG-CASE-002"}
+    if set(cases) != expected_cases:
+        errors.append("archive.json: unexpected investigative case record set")
 
     expected_location_ids = {
         "LOCATION-MERIDIAN-WALK", "LOCATION-BRIDGEWAY", "LOCATION-ALDER-CASCADE",
@@ -96,6 +101,20 @@ if archive:
             errors.append("SUBJECT-CAMERON-LINDELL: missing approved character relations")
     if sebastian and "ORG-RADIANT-PATH" not in sebastian.get("relatedIds", []):
         errors.append("SUBJECT-SEBASTIAN-SOLENNE: missing Radiant Path relation")
+
+    for case_record in cases.values():
+        artwork = case_record.get("artwork")
+        if not artwork or not (ROOT / artwork).is_file():
+            errors.append(f"{case_record['id']}: missing case artwork {artwork}")
+        for subject_id in case_record.get("primarySubjectIds", []) + case_record.get("relatedSubjectIds", []):
+            if subject_id not in subjects:
+                errors.append(f"{case_record['id']}: unknown subject {subject_id}")
+        for evidence_id in case_record.get("evidenceIds", []):
+            if evidence_id not in evidence:
+                errors.append(f"{case_record['id']}: unknown evidence {evidence_id}")
+        for related_case_id in case_record.get("relatedCaseIds", []):
+            if related_case_id not in cases:
+                errors.append(f"{case_record['id']}: unknown related case {related_case_id}")
 
     for location in locations.values():
         artwork = location.get("artwork")
@@ -168,6 +187,7 @@ required_routes = [
     '"dossiers"',
     '"organizations"',
     '"dossier"',
+    '"case"',
     '"location"',
     '"atlas"',
     '"cases"',

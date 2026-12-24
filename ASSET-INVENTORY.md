@@ -2,7 +2,7 @@
 
 ## Summary
 
-The current asset library contains one branding image, six character portraits, two organization images, fifteen location images, two atlas maps, and one evidence image. All paths are relative to the repository root.
+The current asset library contains one branding image, six character portraits, two organization images, fifteen location images, two atlas maps, three case archive images, and one evidence image. All paths are relative to the repository root.
 
 ## Inventory
 
@@ -35,6 +35,9 @@ The current asset library contains one branding image, six character portraits, 
 | LOC-015 | `assets/locations/raven-quarter.png` | Location / district | PNG | 1536 x 1024 | 3,182,220 bytes | `B504BBB4A01EB4EBE9BE14F950E565992B9FE800FA2F17F8A39D9613C3FD2C3E` |
 | ATL-001 | `assets/locations/alderbridge-city-transit-map.png` | Atlas / public map | PNG | 1536 x 1024 | 3,559,671 bytes | `122622073B27E5EC184362BBBE8DD11F52D2B9CA3B978918DB8EDB2B55DFF11A` |
 | ATL-002 | `assets/locations/glassward-district-map.png` | Atlas / public map | PNG | 1536 x 1024 | 4,049,757 bytes | `54E46867355C43602492C459D354CB3E1D5D66239362EDCE887A823F0F830411` |
+| CASE-BANNER | `assets/case-files/case-archive-banner.png` | Case archive / landing banner | PNG | 1536 x 1024 | 2,715,474 bytes | `D1E69894B23F88053CF9DDB4517678EB097966544182CC595C03B17F735EFDF7` |
+| CASE-001 | `assets/case-files/case-001-radiant-path.png` | Investigative case | PNG | 1536 x 1024 | 2,693,548 bytes | `8ADA86E1898A9549A635CDAE27E230E2E352F6B22B11447A7AA6792522519E3F` |
+| CASE-002 | `assets/case-files/case-002-maddox-connection.png` | Investigative case | PNG | 1536 x 1024 | 2,645,453 bytes | `9CA475FBAE920D44EC577905206EFEBF2BDEDBE500A86077E59BC0EDEE8E9D6C` |
 
 ## Intended usage
 
@@ -48,6 +51,9 @@ The current asset library contains one branding image, six character portraits, 
 - `ORG-001`: Radiant Path organization dossier artwork.
 - `ORG-002`: The Hex Collective organization dossier artwork.
 - `EV-RM11-E001`: first evidence item for Room 11, retaining the supplied `RM11-E001` identifier.
+- `CASE-BANNER`: The Configuration Case Files landing banner.
+- `CASE-001`: CONFIG-CASE-001 Radiant Path case detail artwork.
+- `CASE-002`: CONFIG-CASE-002 Maddox Connection case detail artwork.
 - `LOC-001` through `LOC-005`: Meridian Walk, Bridgeway, Alder Cascade, The Alderline, and Alderbridge Bus Network location dossiers.
 
 ## Asset rules

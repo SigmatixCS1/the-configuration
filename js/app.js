@@ -265,6 +265,22 @@
     `;
   }
 
+  function caseCard(item) {
+    return `
+      <article class="card case-dossier-card">
+        <a class="case-card-button" href="#/case/${encodeURIComponent(item.id)}">
+          ${imageHtml(item.artwork, item.title, "case-card-image")}
+          <div class="case-card-copy">
+            <span class="case-status">${escapeHtml(item.status)}</span>
+            <span class="case-id">${escapeHtml(item.id)}</span>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.investigatorIntroduction)}</p>
+          </div>
+        </a>
+      </article>
+    `;
+  }
+
   function dossierCard(item) {
     const recordLabel = item.kind === "person"
       ? "person"
@@ -438,6 +454,93 @@
     `;
   }
 
+  function caseTextSection(title, text) {
+    if (!text) return "";
+    return `
+      <section class="case-text-section">
+        <h2>${escapeHtml(title)}</h2>
+        <p>${escapeHtml(text).replace(/\n/g, "<br>")}</p>
+      </section>
+    `;
+  }
+
+  function caseListSection(title, items, state) {
+    if (!items || !items.length) return "";
+    return `
+      <section class="case-text-section case-assessment-section">
+        <h2><span class="assessment-dot assessment-dot--${escapeHtml(state)}"></span>${escapeHtml(title)}</h2>
+        <ul>${items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+      </section>
+    `;
+  }
+
+  function caseDetailPage(id) {
+    activeRoute = "cases";
+    const item = (archive.cases || []).find(record => record.id === id);
+    if (!item) {
+      return `${pageHeading("Case records", "Case not found", null)}
+        ${emptyState("Case unavailable", "This case route does not match an approved investigative dossier.")}`;
+    }
+
+    const subjectLinks = (item.relatedSubjectIds || []).map(subjectId => {
+      const subject = (archive.subjects || []).find(record => record.id === subjectId);
+      return subject
+        ? `<a class="relation-link" href="#/dossier/${encodeURIComponent(subject.id)}">${escapeHtml(subject.name)}</a>`
+        : "";
+    }).join("");
+    const evidenceLinks = (item.evidenceIds || []).map(evidenceId => {
+      const evidence = (archive.evidence || []).find(record => record.id === evidenceId);
+      return evidence
+        ? `<a class="relation-link" href="#/evidence/${encodeURIComponent(evidence.id)}">${escapeHtml(evidence.title)} — ${escapeHtml(evidence.id)}</a>`
+        : "";
+    }).join("");
+    const caseLinks = (item.relatedCaseIds || []).map(caseId => {
+      const caseRecord = (archive.cases || []).find(record => record.id === caseId);
+      return caseRecord
+        ? `<a class="relation-link" href="#/case/${encodeURIComponent(caseRecord.id)}">${escapeHtml(caseRecord.title)} — ${escapeHtml(caseRecord.id)}</a>`
+        : "";
+    }).join("");
+
+    return `
+      <a class="detail-back case-detail-back" href="#/cases">Back to Case Files</a>
+      <article class="case-dossier">
+        <header class="case-dossier-header">
+          ${imageHtml(item.artwork, item.title, "case-detail-image")}
+          <div class="case-header-copy">
+            <p class="case-id">${escapeHtml(item.id)}</p>
+            <h1>${escapeHtml(item.title)}</h1>
+            <dl class="dossier-metadata case-metadata">
+              <div class="dossier-metadata__row"><dt>Author</dt><dd>${escapeHtml(item.author)}</dd></div>
+              <div class="dossier-metadata__row"><dt>Classification</dt><dd>${escapeHtml(item.classification)}</dd></div>
+              <div class="dossier-metadata__row"><dt>Status</dt><dd>${escapeHtml(item.status)}</dd></div>
+              <div class="dossier-metadata__row"><dt>Source</dt><dd>${escapeHtml(item.source)}</dd></div>
+              ${item.location ? `<div class="dossier-metadata__row"><dt>Location</dt><dd>${escapeHtml(item.location)}</dd></div>` : ""}
+              ${item.chronology ? `<div class="dossier-metadata__row"><dt>Chronology</dt><dd>${escapeHtml(item.chronology)}</dd></div>` : ""}
+            </dl>
+          </div>
+        </header>
+        <div class="case-document-body">
+          ${caseTextSection("Investigator's Introduction", item.investigatorIntroduction)}
+          ${caseTextSection("Incident Summary", item.incidentSummary)}
+          ${caseTextSection("Field Observations", item.fieldObservations)}
+          ${caseTextSection("Personal Assessment", item.personalAssessment)}
+          ${caseTextSection("Investigative Significance", item.investigativeSignificance)}
+          ${caseListSection("Evidence Assessment — Verified", item.verifiedEvidence, "verified")}
+          ${caseListSection("Evidence Assessment — Reported Observations", item.reportedObservations, "unresolved")}
+          ${caseListSection("Evidence Assessment — Unresolved", item.unresolvedFindings, "unresolved")}
+          ${caseTextSection("Supplementary Observation — The Protective Working", item.supplementaryObservation)}
+          ${caseTextSection("Final Annotation", item.finalAnnotation)}
+          ${subjectLinks || evidenceLinks || caseLinks ? `
+            <section class="case-text-section">
+              <h2>Related Records</h2>
+              <div class="relation-list" aria-label="Related case records">${subjectLinks}${evidenceLinks}${caseLinks}</div>
+            </section>
+          ` : ""}
+        </div>
+      </article>
+    `;
+  }
+
   function atlasCard(item) {
     return `
       <article class="card dossier-card location-card">
@@ -512,10 +615,29 @@
   function casesPage() {
     activeRoute = "cases";
     const evidence = archive.evidence || [];
-    const content = evidence.length
+    const cases = archive.cases || [];
+    const banner = `<section class="case-archive-banner" aria-label="Case archive banner">
+      ${imageHtml("assets/case-files/case-archive-banner.png", "The Configuration case archive", "")}
+      <div class="case-banner-copy">
+        <p class="eyebrow">Investigative case archive</p>
+        <h1>Case Files</h1>
+      </div>
+    </section>`;
+    const caseCards = cases.length
+      ? `<div class="case-grid">${cases.map(caseCard).join("")}</div>`
+      : emptyState("No investigative dossiers available", "Approved case records will appear here.");
+    const evidenceCards = evidence.length
       ? `<div class="card-grid">${evidence.map(evidenceCard).join("")}</div>`
-      : emptyState("No case files available", "Approved evidence records will appear here.");
-    return `${pageHeading("Case records", "Case Files", evidence.length)}${content}`;
+      : emptyState("No image evidence available", "Approved image evidence will appear here.");
+    return `<div class="case-archive">${banner}
+      <section class="case-section" aria-labelledby="investigation-cases-heading">
+        <div class="section-heading"><h2 id="investigation-cases-heading">Investigative dossiers</h2><span class="record-count">${cases.length} records</span></div>
+        ${caseCards}
+      </section>
+      <section class="case-section" aria-labelledby="image-evidence-heading">
+        <div class="section-heading"><h2 id="image-evidence-heading">Image evidence</h2><span class="record-count">${evidence.length} records</span></div>
+        ${evidenceCards}
+      </section></div>`;
   }
 
   function genericListPage(route, title, eyebrow, key) {
@@ -729,6 +851,9 @@
         break;
       case "dossier":
         content = detailPage("dossier", parts[1] || "");
+        break;
+      case "case":
+        content = caseDetailPage(parts[1] || "");
         break;
       case "atlas":
         content = parts[1]

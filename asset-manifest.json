@@ -296,6 +296,39 @@
       "bytes": 4049757,
       "sha256": "54E46867355C43602492C459D354CB3E1D5D66239362EDCE887A823F0F830411",
       "usage": ["atlas-list", "atlas-detail"]
+    },
+    {
+      "id": "CASE-BANNER",
+      "path": "assets/case-files/case-archive-banner.png",
+      "category": "case-archive",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2715474,
+      "sha256": "D1E69894B23F88053CF9DDB4517678EB097966544182CC595C03B17F735EFDF7",
+      "usage": ["case-files-landing"]
+    },
+    {
+      "id": "CASE-001",
+      "path": "assets/case-files/case-001-radiant-path.png",
+      "category": "case",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2693548,
+      "sha256": "8ADA86E1898A9549A635CDAE27E230E2E352F6B22B11447A7AA6792522519E3F",
+      "usage": ["case-detail"]
+    },
+    {
+      "id": "CASE-002",
+      "path": "assets/case-files/case-002-maddox-connection.png",
+      "category": "case",
+      "format": "PNG",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2645453,
+      "sha256": "9CA475FBAE920D44EC577905206EFEBF2BDEDBE500A86077E59BC0EDEE8E9D6C",
+      "usage": ["case-detail"]
     }
   ]
 }
