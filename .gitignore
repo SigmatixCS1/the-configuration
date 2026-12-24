@@ -8,3 +8,7 @@ Thumbs.db
 node_modules/
 __pycache__/
 *.py[cod]
+# Supplied animation masters contain audio; publish only silent derivatives.
+/assets/animations/configuration-cover.mp4
+/assets/animations/case-archive-banner.mp4
+/assets/animations/case-001-radiant-path.mp4

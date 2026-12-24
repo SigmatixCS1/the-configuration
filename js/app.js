@@ -18,6 +18,23 @@
   let activeRoute = "";
   let telegram = null;
   let routeHistory = [];
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const animationPreferenceKey = "configuration.animations";
+  let animationPreference = null;
+  let artworkObserver = null;
+
+  try {
+    const savedPreference = localStorage.getItem(animationPreferenceKey);
+    if (savedPreference === "on" || savedPreference === "off") {
+      animationPreference = savedPreference === "on";
+    }
+  } catch (error) {
+    console.warn("Animation preference could not be read from local storage.", error);
+  }
+
+  function animationsEnabled() {
+    return animationPreference === null ? !motionQuery.matches : animationPreference;
+  }
 
   const icons = {
     timeline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2"/></svg>',
@@ -164,6 +181,7 @@
           <p class="identity__subtitle">Cameron Lindell Archive</p>
         </div>
         <span class="status">${escapeHtml(archive?.archive.status || "Archive")}</span>
+        <button class="animation-toggle" type="button" aria-pressed="${animationsEnabled()}" aria-label="Animated artwork">Motion: ${animationsEnabled() ? "on" : "off"}</button>
       </header>
       <main id="main-content" class="main" tabindex="-1">
         ${loadError ? `<div class="error-banner" role="alert">${escapeHtml(loadError)}</div>` : ""}
@@ -181,6 +199,14 @@
   function imageHtml(path, alt, className) {
     if (!path) return fallbackImage(alt, className);
     return `<img class="${escapeHtml(className)}" src="${escapeHtml(path)}" alt="${escapeHtml(alt)}" loading="lazy" data-fallback="true">`;
+  }
+
+  function artworkHtml(path, alt, className, animation) {
+    if (!path || !animation) return imageHtml(path, alt, className);
+    return `<span class="animated-artwork">
+      ${imageHtml(path, alt, className)}
+      <video class="animated-artwork__video" data-animation="${escapeHtml(animation)}" poster="${escapeHtml(path)}" autoplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    </span>`;
   }
 
   function pageHeading(eyebrow, title, count) {
@@ -229,7 +255,7 @@
     return `
       ${pageHeading("Digital investigative archive", "Cameron Lindell", null)}
       <section class="hero" aria-label="The Configuration title artwork">
-        ${imageHtml("assets/branding/configuration-cover.png", "The Configuration cover artwork", "")}
+        ${artworkHtml("assets/branding/configuration-cover.png", "The Configuration cover artwork", "", archive.archive.coverAnimation)}
         <div class="hero-copy">
           <p class="eyebrow">Archive interface</p>
           <h1>The Configuration</h1>
@@ -511,7 +537,7 @@
       <a class="detail-back case-detail-back" href="#/cases">Back to Case Files</a>
       <article class="case-dossier">
         <header class="case-dossier-header">
-          ${imageHtml(item.artwork, item.title, "case-detail-image")}
+          ${artworkHtml(item.artwork, item.title, "case-detail-image", item.animation)}
           <div class="case-header-copy">
             <p class="case-id">${escapeHtml(item.id)}</p>
             <h1>${escapeHtml(item.title)}</h1>
@@ -623,7 +649,7 @@
     const evidence = archive.evidence || [];
     const cases = archive.cases || [];
     const banner = `<section class="case-archive-banner" aria-label="Case archive banner">
-      ${imageHtml("assets/case-files/case-archive-banner.png", "The Configuration case archive", "")}
+      ${artworkHtml("assets/case-files/case-archive-banner.png", "The Configuration case archive", "", archive.archive.caseBannerAnimation)}
       <div class="case-banner-copy">
         <p class="eyebrow">Investigative case archive</p>
         <h1>Case Files</h1>
@@ -1028,6 +1054,7 @@
   }
 
   function render() {
+    stopArtwork();
     if (!archive) {
       app.innerHTML = shellHtml(emptyState("Archive unavailable", "The local archive data could not be loaded."));
       bindShell();
@@ -1093,12 +1120,25 @@
     app.innerHTML = shellHtml(content);
     bindShell();
     bindImages();
+    bindArtwork();
 
     const main = document.querySelector("#main-content");
     if (main) main.focus({ preventScroll: true });
   }
 
   function bindShell() {
+    const toggle = app.querySelector(".animation-toggle");
+    toggle.addEventListener("click", () => {
+      animationPreference = !animationsEnabled();
+      try {
+        localStorage.setItem(animationPreferenceKey, animationPreference ? "on" : "off");
+      } catch (error) {
+        console.warn("Animation preference could not be saved to local storage.", error);
+      }
+      updateAnimationToggle();
+      refreshArtwork();
+    });
+
     app.querySelectorAll("[data-route]").forEach(button => {
       button.addEventListener("click", () => navigate(button.dataset.route));
     });
@@ -1108,6 +1148,71 @@
         window.scrollTo({ top: 0, behavior: "instant" });
       });
     });
+  }
+
+  function updateAnimationToggle() {
+    const toggle = app.querySelector(".animation-toggle");
+    if (!toggle) return;
+    toggle.setAttribute("aria-pressed", String(animationsEnabled()));
+    toggle.textContent = `Motion: ${animationsEnabled() ? "on" : "off"}`;
+  }
+
+  function stopArtwork() {
+    if (artworkObserver) artworkObserver.disconnect();
+    artworkObserver = null;
+    app.querySelectorAll(".animated-artwork__video").forEach(video => video.pause());
+  }
+
+  function refreshArtwork() {
+    app.querySelectorAll(".animated-artwork__video").forEach(video => {
+      const visible = video.dataset.visible === "true";
+      if (!animationsEnabled() || document.hidden || !visible || video.dataset.failed === "true") {
+        video.pause();
+        video.classList.remove("is-playing");
+        return;
+      }
+      if (!video.getAttribute("src")) video.src = video.dataset.animation;
+      if (!video.paused) return;
+      video.play().then(() => {
+        if (!video.paused && video.isConnected) video.classList.add("is-playing");
+      }).catch(error => {
+        if (error.name === "AbortError") return;
+        video.dataset.failed = "true";
+        video.classList.remove("is-playing");
+        console.warn("Animated artwork could not play; showing the static image.", error);
+      });
+    });
+  }
+
+  function bindArtwork() {
+    const videos = app.querySelectorAll(".animated-artwork__video");
+    videos.forEach(video => {
+      video.addEventListener("error", () => {
+        video.dataset.failed = "true";
+        video.classList.remove("is-playing");
+        console.warn("Animated artwork could not be loaded; showing the static image.", video.dataset.animation);
+      }, { once: true });
+    });
+    if ("IntersectionObserver" in window) {
+      artworkObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          entry.target.dataset.visible = String(entry.isIntersecting);
+        });
+        refreshArtwork();
+      });
+      videos.forEach(video => artworkObserver.observe(video));
+    } else {
+      updateArtworkVisibility();
+    }
+  }
+
+  function updateArtworkVisibility() {
+    if (artworkObserver) return;
+    app.querySelectorAll(".animated-artwork__video").forEach(video => {
+      const bounds = video.getBoundingClientRect();
+      video.dataset.visible = String(bounds.bottom > 0 && bounds.top < window.innerHeight && bounds.right > 0 && bounds.left < window.innerWidth);
+    });
+    refreshArtwork();
   }
 
   function bindImages() {
@@ -1149,6 +1254,17 @@
   }
 
   window.addEventListener("hashchange", render);
+  document.addEventListener("visibilitychange", refreshArtwork);
+  window.addEventListener("scroll", updateArtworkVisibility, { passive: true });
+  window.addEventListener("resize", updateArtworkVisibility);
+  const onMotionChange = () => {
+    if (animationPreference === null) {
+      updateAnimationToggle();
+      refreshArtwork();
+    }
+  };
+  if (motionQuery.addEventListener) motionQuery.addEventListener("change", onMotionChange);
+  else motionQuery.addListener(onMotionChange);
   setupTelegram();
   loadArchive();
 })();

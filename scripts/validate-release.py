@@ -35,6 +35,18 @@ if manifest:
 
 archive = read_json("data/archive.json")
 if archive:
+    animation_paths = [
+        archive.get("archive", {}).get("coverAnimation"),
+        archive.get("archive", {}).get("caseBannerAnimation"),
+        *(record.get("animation") for record in archive.get("cases", [])),
+    ]
+    manifest_paths = {asset["path"] for asset in (manifest or {}).get("assets", [])}
+    for animation in filter(None, animation_paths):
+        if animation not in manifest_paths:
+            errors.append(f"archive.json: animation is not in the asset manifest: {animation}")
+        if not (ROOT / animation).is_file():
+            errors.append(f"archive.json: missing animation {animation}")
+
     subjects = {record["id"]: record for record in archive.get("subjects", [])}
     evidence = {record["id"]: record for record in archive.get("evidence", [])}
     cases = {record["id"]: record for record in archive.get("cases", [])}

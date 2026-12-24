@@ -439,6 +439,45 @@
       "bytes": 2526235,
       "sha256": "D7E5B0B7E7BD2914A8057C1FFCB8E79DED423F7B5B0D87549ABF1D11E628E005",
       "usage": ["anomaly-thumbnail", "incident-reconstruction"]
+    },
+    {
+      "id": "ANIM-COVER",
+      "path": "assets/animations/configuration-cover.optimized.mp4",
+      "category": "animation",
+      "format": "MP4 / H.264",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 10,
+      "audio": false,
+      "bytes": 1916786,
+      "sha256": "8A4B6F0AA7A49E94D33BFC2B5126A97D7B96BD51DB7902F14683CB9FB5F102B4",
+      "usage": ["title-screen"]
+    },
+    {
+      "id": "ANIM-CASE-BANNER",
+      "path": "assets/animations/case-archive-banner.optimized.mp4",
+      "category": "animation",
+      "format": "MP4 / H.264",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 10,
+      "audio": false,
+      "bytes": 2797969,
+      "sha256": "C9DA4CFB4176C736B2655BBF158D72D8B32403651DE816262FCFF457E97360D6",
+      "usage": ["case-archive-banner"]
+    },
+    {
+      "id": "ANIM-CASE-001",
+      "path": "assets/animations/case-001-radiant-path.optimized.mp4",
+      "category": "animation",
+      "format": "MP4 / H.264",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 10,
+      "audio": false,
+      "bytes": 2777232,
+      "sha256": "E3A8BD98733A843CACA03D14B30E758A9F7A2DA7858AFCA6B5C65A107186123A",
+      "usage": ["case-detail"]
     }
   ]
 }

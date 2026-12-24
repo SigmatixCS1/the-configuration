@@ -95,6 +95,10 @@ Use hash routes or query parameters during the initial static deployment if they
 - Preserve readable contrast in dark and neon visual treatments.
 - Test at narrow mobile widths and common desktop widths.
 
+### Living artwork
+
+Optional animation paths in archive data enhance the home cover, case banner, and case detail artwork. The renderer retains the original image as accessible fallback and uses silent H.264 MP4 derivatives. Motion is controlled by a locally stored preference, defaulting to the device's reduced-motion setting. Videos load when visible and pause outside the viewport or when the document is hidden. Animation masters containing audio remain local and are excluded from Git.
+
 ## Validation
 
 Before Phase 1 is considered complete:

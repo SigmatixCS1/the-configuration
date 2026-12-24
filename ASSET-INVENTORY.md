@@ -2,7 +2,7 @@
 
 ## Summary
 
-The current asset library contains one branding image, eight character portraits, four organization/leadership images, fifteen location images, two atlas maps, three case archive images, five anomaly illustrations, and one evidence image. All paths are relative to the repository root.
+The current asset library contains one branding image, eight character portraits, four organization/leadership images, fifteen location images, two atlas maps, three case archive images, six anomaly illustrations, one evidence image, and three silent animation derivatives. All paths are relative to the repository root.
 
 ## Inventory
 
@@ -48,6 +48,11 @@ The current asset library contains one branding image, eight character portraits
 | ANOM-005D | `assets/anomalies/cafe-psychic-restraint.png` | Incident reconstruction | PNG | 1448 x 1086 | 2,359,384 bytes | `392148CA1F09FC03BEF021DEC63A7AE4AC5FD2DFF20FBDF23F87B79D2126A8F5` |
 | ANOM-005E | `assets/anomalies/cafe-emotional-break.png` | Incident reconstruction | PNG | 1448 x 1086 | 2,460,716 bytes | `88CCB128F19AC6B28751BDA8EB151BB0B03891AD689B31037B0C927CC4D11E79` |
 | ANOM-007 | `assets/anomalies/spiritual-authority-pattern.png` | Incident reconstruction | PNG | 1536 x 1024 | 2,526,235 bytes | `D7E5B0B7E7BD2914A8057C1FFCB8E79DED423F7B5B0D87549ABF1D11E628E005` |
+| ANIM-COVER | `assets/animations/configuration-cover.optimized.mp4` | Title animation | MP4 / H.264 | 1280 x 720 | 1,916,786 bytes | `8A4B6F0AA7A49E94D33BFC2B5126A97D7B96BD51DB7902F14683CB9FB5F102B4` |
+| ANIM-CASE-BANNER | `assets/animations/case-archive-banner.optimized.mp4` | Case archive animation | MP4 / H.264 | 1280 x 720 | 2,797,969 bytes | `C9DA4CFB4176C736B2655BBF158D72D8B32403651DE816262FCFF457E97360D6` |
+| ANIM-CASE-001 | `assets/animations/case-001-radiant-path.optimized.mp4` | Case detail animation | MP4 / H.264 | 1280 x 720 | 2,777,232 bytes | `E3A8BD98733A843CACA03D14B30E758A9F7A2DA7858AFCA6B5C65A107186123A` |
+
+The three published animations are 10 seconds at 24 fps and have no audio streams. Their supplied 1920 x 1080 H.264/AAC source files are preserved locally and excluded from Git because they contain audio: `configuration-cover.mp4` (9,415,475 bytes), `case-archive-banner.mp4` (12,276,301 bytes), and `case-001-radiant-path.mp4` (12,550,566 bytes). The existing PNG posters remain unchanged.
 
 ## Intended usage
 

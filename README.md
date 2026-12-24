@@ -28,6 +28,12 @@ Then open `http://localhost:8080/`.
 
 Narrative canon must be supplied separately and must not be inferred from filenames or artwork.
 
+## Animated artwork
+
+The header's Motion control enables or disables living artwork and stores the choice on the device. Before a choice is saved, the device's reduced-motion setting determines the default. Videos load only when visible and pause off-screen or in the background; the original artwork remains available when playback is disabled or fails.
+
+The application uses silent, optimized MP4 derivatives. The supplied audio-bearing video masters are intentionally excluded from Git and must not be published; see `ASSET-INVENTORY.md`. Optional animation paths live in `data/archive.json`.
+
 ## Release validation
 
 From the repository root:
