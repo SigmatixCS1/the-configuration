@@ -814,12 +814,16 @@
     const image = item.category === "human"
       ? item.portrait
       : item.mainThumbnail;
+    const subject = item.category === "human" && item.subjectId
+      ? (archive.subjects || []).find(record => record.id === item.subjectId)
+      : null;
+    const animation = item.animation || (subject && subject.portrait === image ? subject.animation : null);
 
     return `
       <a class="detail-back anomaly-detail-back" href="#/anomalies">Back to Anomalies</a>
       <article class="anomaly-dossier ${item.category === "human" ? "anomaly-dossier--human" : "anomaly-dossier--incident"}" style="--anomaly-accent:${escapeHtml(accent)}">
         <header class="anomaly-dossier-header">
-          ${image ? `<div class="anomaly-detail-media">${artworkHtml(image, item.name, "", item.animation)}</div>` : ""}
+          ${image ? `<div class="anomaly-detail-media">${artworkHtml(image, item.name, "", animation)}</div>` : ""}
           <div class="anomaly-header-copy">
             <p class="anomaly-id">${escapeHtml(item.id)}</p>
             <p class="anomaly-category">${escapeHtml(item.category === "human" ? "Human anomaly" : "Incident anomaly")}</p>

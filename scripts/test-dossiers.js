@@ -69,18 +69,51 @@ test("profiles and personal notes can coexist for people and organizations", asy
   }
 });
 
-test("character animations use the existing portraits as posters only on detail pages", async () => {
+test("character dossier animations use their portraits as posters", async () => {
   const records = [
-    ["dossier", "PERSON-MADDOX-BENTLEY", "maddox-bentley"],
-    ["dossier", "PERSON-KAIDEN-MATEO", "kaiden-mateo"],
-    ["anomaly", "CONFIG-ANOMALY-003", "steven-rinn"],
-    ["anomaly", "CONFIG-ANOMALY-004", "roman-aster"]
+    ["PERSON-MADDOX-BENTLEY", "maddox-bentley"],
+    ["PERSON-KAIDEN-MATEO", "kaiden-mateo"]
   ];
-  for (const [type, id, name] of records) {
-    const html = await renderDossier(archive, id, type);
+  for (const [id, name] of records) {
+    const html = await renderDossier(archive, id);
     assert.match(html, new RegExp(`data-animation="assets/animations/${name}\\.optimized\\.mp4"`));
     assert.match(html, new RegExp(`poster="assets/characters/${name}\\.png"`));
   }
+});
+
+test("anomaly dossiers animate linked characters and independently animated anomalies", async () => {
+  const records = [
+    ["CONFIG-ANOMALY-001", "kaiden-mateo"],
+    ["CONFIG-ANOMALY-002", "maddox-bentley"],
+    ["CONFIG-ANOMALY-003", "steven-rinn"],
+    ["CONFIG-ANOMALY-004", "roman-aster"]
+  ];
+  for (const [id, name] of records) {
+    const html = await renderDossier(archive, id, "anomaly");
+    assert.match(html, new RegExp(`data-animation="assets/animations/${name}\\.optimized\\.mp4"`));
+    assert.match(html, new RegExp(`poster="assets/characters/${name}\\.png"`));
+  }
+});
+
+test("anomaly-specific animations take precedence and linked portraits must match", async () => {
+  const original = archive.anomalies.find(item => item.id === "CONFIG-ANOMALY-001");
+  for (const [changes, expected] of [
+    [{ animation: "assets/animations/alternate.mp4" }, "assets/animations/alternate.mp4"],
+    [{ portrait: "assets/characters/other.png" }, null],
+    [{ subjectId: "PERSON-MISSING" }, null]
+  ]) {
+    const item = { ...original, ...changes };
+    const data = { ...archive, anomalies: [item] };
+    const html = await renderDossier(data, item.id, "anomaly");
+    if (expected) {
+      assert.ok(html.includes(`data-animation="${expected}"`));
+    } else {
+      assert.doesNotMatch(html, /<video\b/);
+    }
+  }
+});
+
+test("character and anomaly directory thumbnails remain static", async () => {
   for (const section of ["dossiers", "anomalies"]) {
     const html = await renderDossier(archive, "", section);
     assert.doesNotMatch(html, /<video\b/);

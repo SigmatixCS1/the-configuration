@@ -34,7 +34,7 @@ The header's Motion control enables or disables living artwork and stores the ch
 
 The application uses silent, optimized MP4 derivatives. The supplied audio-bearing video masters are intentionally excluded from Git and must not be published; see `ASSET-INVENTORY.md`. Optional animation paths live in `data/archive.json`.
 
-Maddox and Kaiden's animations appear on their character dossier pages. Roman and Steven's appear on their existing human anomaly dossier pages. Directory thumbnails remain static.
+Maddox and Kaiden's animations appear on both their character and linked human anomaly dossier pages. Roman and Steven's appear on their existing human anomaly dossier pages. Directory thumbnails remain static.
 
 ## Release validation
 
