@@ -40,15 +40,24 @@ if archive:
     locations = {record["id"]: record for record in archive.get("locations", [])}
     location_categories = {record["id"]: record for record in archive.get("locationCategories", [])}
 
-    expected_locations = {
-        "LOCATION-MERIDIAN-WALK",
-        "LOCATION-BRIDGEWAY",
-        "LOCATION-ALDER-CASCADE",
-        "LOCATION-ALDERLINE",
-        "LOCATION-ALDERBRIDGE-BUS-NETWORK"
+    expected_location_ids = {
+        "LOCATION-MERIDIAN-WALK", "LOCATION-BRIDGEWAY", "LOCATION-ALDER-CASCADE",
+        "LOCATION-ALDERLINE", "LOCATION-ALDERBRIDGE-BUS-NETWORK",
+        "LOCATION-EXCHANGE-DISTRICT", "LOCATION-ALDERBRIDGE-RESTAURANTS",
+        "LOCATION-VOTIVE-COMMONS", "LOCATION-GLASSWARD", "LOCATION-ALDERBRIDGE-THEATER",
+        "LOCATION-SOUTH-VALE", "LOCATION-CREATOR-HOUSING", "LOCATION-CROWN-CENTER",
+        "LOCATION-NORTHBRIDGE-TECHNOLOGY-CORRIDOR", "LOCATION-RAVEN-QUARTER"
     }
-    if set(locations) != expected_locations:
+    if set(locations) != expected_location_ids:
         errors.append("archive.json: unexpected location record set")
+
+    atlases = {record["id"]: record for record in archive.get("atlas", [])}
+    expected_atlas_ids = {
+        "ATLAS-ALDERBRIDGE-CITY-TRANSIT-MAP",
+        "ATLAS-GLASSWARD-DISTRICT-MAP"
+    }
+    if set(atlases) != expected_atlas_ids:
+        errors.append("archive.json: unexpected public atlas reference set")
 
     for record in subjects.values():
         if record.get("id") == "INC-ALDERLINE" or record.get("name") == "The Alderline Incident":
@@ -98,6 +107,20 @@ if archive:
         for related_id in location.get("relatedIds", []):
             if related_id not in locations:
                 errors.append(f"{location['id']}: unknown related location {related_id}")
+        for related_record in location.get("relatedRecords", []):
+            related_id = related_record.get("id") if isinstance(related_record, dict) else None
+            if related_id and related_id not in subjects:
+                errors.append(f"{location['id']}: unknown related dossier {related_id}")
+
+    for atlas in atlases.values():
+        artwork = atlas.get("artwork")
+        if not artwork or not (ROOT / artwork).is_file():
+            errors.append(f"{atlas['id']}: missing atlas artwork {artwork}")
+        if atlas.get("category") != "atlas":
+            errors.append(f"{atlas['id']}: expected atlas category")
+        for related_id in atlas.get("relatedIds", []):
+            if related_id not in locations:
+                errors.append(f"{atlas['id']}: unknown related location {related_id}")
 
     for record in subjects.values():
         portrait = record.get("portrait")
@@ -146,6 +169,7 @@ required_routes = [
     '"organizations"',
     '"dossier"',
     '"location"',
+    '"atlas"',
     '"cases"',
     '"evidence"',
     '"connections"',

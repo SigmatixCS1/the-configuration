@@ -141,6 +141,13 @@ Unapproved narrative details must remain unpopulated. Supplied Phase 4 character
 - Radiant Path remains a single organization record with its existing ID and direct `#/dossier/ORG-RADIANT-PATH` route.
 - The Alderline Incident subject record is removed; legitimate Alderline transportation and location records are separate and must not be inferred or removed.
 
+## Phase 5.2 — Alderbridge atlas expansion
+
+- Ten public Alderbridge location dossiers extend the existing `locations` collection without replacing Phase 5.1 records.
+- Two public labeled maps are stored in a separate `atlas` collection with direct `#/atlas/<id>` routes.
+- Atlas detail views preserve the complete 1536 x 1024 artwork with contained image rendering and no invented hotspots or trip-planning behavior.
+- Public descriptions, visual descriptions, activity tags and map labels come from the approved Phase 5.2 dossier; author-only themes and private continuity remain outside the public application.
+
 ## Phase 3 release-preparation status
 
 GitHub Pages hosts the static application at `https://sigmatixcs1.github.io/the-configuration/` from the dedicated `SigmatixCS1/the-configuration` repository's `main` branch. Phase 4 changes remain local until the creator approves pushing and publishing them.

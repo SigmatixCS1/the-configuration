@@ -2,7 +2,7 @@
 
 ## Summary
 
-The current asset library contains one branding image, six character portraits, two organization images, five location images, and one evidence image. All paths are relative to the repository root.
+The current asset library contains one branding image, six character portraits, two organization images, fifteen location images, two atlas maps, and one evidence image. All paths are relative to the repository root.
 
 ## Inventory
 
@@ -23,6 +23,18 @@ The current asset library contains one branding image, six character portraits, 
 | LOC-003 | `assets/locations/alder-cascade.png` | Location / civic landmark | PNG | 1536 x 1024 | 3,466,364 bytes | `707D8DAD95948520845F3CEB1B7E8181702FE588B59E214591A3AD695BA2DD0B` |
 | LOC-004 | `assets/locations/alderline.png` | Location / transportation | PNG | 1536 x 1024 | 3,081,251 bytes | `C76CB94812357FDA8204FCD8B4546019BED07CB46131E14E61EDF19ED5EFE2F9` |
 | LOC-005 | `assets/locations/alderbridge-bus-network.png` | Location / transportation | PNG | 1536 x 1024 | 3,309,765 bytes | `5E30E404974B018BF3A905D4B3266CF80AE1BD8E65662911DAA1A82F48A9672E` |
+| LOC-006 | `assets/locations/exchange-district.png` | Location / district | PNG | 1536 x 1024 | 3,453,895 bytes | `3595EB3D3C23767DEC478476CFA12B1D98B7696AC2A3A4C13049FC3A5C6CFAC6` |
+| LOC-007 | `assets/locations/alderbridge-restaurants.png` | Location / citywide dining | PNG | 1536 x 1024 | 3,382,796 bytes | `4AA43D656BA7F1161CD1182203DA7AF3BC840B5FA984C13CBAC0102FB07D4971` |
+| LOC-008 | `assets/locations/votive-commons.png` | Location / public park | PNG | 1536 x 1024 | 3,641,434 bytes | `D17228F72A375070137D63D627F76E43D7B89D22F64FC289D8468F009019EDC8` |
+| LOC-009 | `assets/locations/glassward.png` | Location / district | PNG | 1536 x 1024 | 3,361,875 bytes | `C31D1C7029A0A8375DA8AD18AFE3B514C21E93D3EACE1A526ABC37F3F88985B9` |
+| LOC-010 | `assets/locations/alderbridge-theater.png` | Location / cinema concept | PNG | 1536 x 1024 | 2,829,451 bytes | `0D76C5033A4EF8BA2C6A7044F26E2E8ED0829B36555707F5E459B87DD0BAEB03` |
+| LOC-011 | `assets/locations/south-vale-district.png` | Location / district | PNG | 1536 x 1024 | 3,338,864 bytes | `053EFF0BFBAC288866DF56396E4ED5CDD82F72EBBD7DD1804442F1517E4D75B0` |
+| LOC-012 | `assets/locations/creator-housing.png` | Location / distributed housing | PNG | 1536 x 1024 | 3,266,376 bytes | `71A67C579D9A4E927AC5F398C2E0DE055BC586235D623683FAFAA1895C518BD8` |
+| LOC-013 | `assets/locations/crown-center.png` | Location / district | PNG | 1536 x 1024 | 3,310,567 bytes | `4D25176A156918FF791397DB7A01B67739F41896326C771AD7FBBCC2BB80C2AF` |
+| LOC-014 | `assets/locations/northbridge-technology-center.png` | Location / district | PNG | 1536 x 1024 | 2,957,844 bytes | `B76BA7F0A5491B27B7BD4C09D07FA0E8B0AD27FC724349EE92246D56D79A54B1` |
+| LOC-015 | `assets/locations/raven-quarter.png` | Location / district | PNG | 1536 x 1024 | 3,182,220 bytes | `B504BBB4A01EB4EBE9BE14F950E565992B9FE800FA2F17F8A39D9613C3FD2C3E` |
+| ATL-001 | `assets/locations/alderbridge-city-transit-map.png` | Atlas / public map | PNG | 1536 x 1024 | 3,559,671 bytes | `122622073B27E5EC184362BBBE8DD11F52D2B9CA3B978918DB8EDB2B55DFF11A` |
+| ATL-002 | `assets/locations/glassward-district-map.png` | Atlas / public map | PNG | 1536 x 1024 | 4,049,757 bytes | `54E46867355C43602492C459D354CB3E1D5D66239362EDCE887A823F0F830411` |
 
 ## Intended usage
 

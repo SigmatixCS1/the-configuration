@@ -6,6 +6,7 @@
     { id: "timeline", label: "Timeline", icon: "timeline" },
     { id: "dossiers", label: "Dossiers", icon: "dossiers" },
     { id: "organizations", label: "Organizations", icon: "organizations" },
+    { id: "atlas", label: "Atlas", icon: "atlas" },
     { id: "cases", label: "Case Files", icon: "cases" },
     { id: "connections", label: "Connections", icon: "connections" },
     { id: "anomalies", label: "Anomalies", icon: "anomalies" },
@@ -22,6 +23,7 @@
     timeline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2"/></svg>',
     dossiers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5.5 20c.7-4 2.9-6 6.5-6s5.8 2 6.5 6"/></svg>',
     organizations: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h6M9 14h6M9 18h6"/></svg>',
+    atlas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg>',
     cases: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 7h18v12H3zM8 7V4h8v3"/><path d="M3 12h18"/></svg>',
     connections: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 11l10-5M7 13l10 5"/></svg>',
     anomalies: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16v.01"/></svg>',
@@ -208,6 +210,7 @@
       ["timeline", "Investigation Timeline", "Chronology"],
       ["dossiers", "Character Dossiers", "Subjects"],
       ["organizations", "Organizations", "Collective organizations"],
+      ["atlas", "Atlas", "Public maps"],
       ["cases", "Case Files", "Evidence"],
       ["connections", "Connections", "Relations"],
       ["anomalies", "Anomalies", "Unresolved data"],
@@ -371,12 +374,21 @@
 
   function locationRelatedLinksHtml(item) {
     const locations = archive.locations || [];
-    const links = (item.relatedIds || []).map(locationId => {
+    const locationLinks = (item.relatedIds || []).map(locationId => {
       const location = locations.find(record => record.id === locationId);
       return location
         ? `<a class="relation-link" href="#/location/${encodeURIComponent(location.id)}">${escapeHtml(location.name)}</a>`
         : "";
     }).join("");
+    const recordLinks = (item.relatedRecords || []).map(record => {
+      const target = record.id
+        ? (archive.subjects || []).find(subject => subject.id === record.id)
+        : null;
+      return target
+        ? `<a class="relation-link" href="#/dossier/${encodeURIComponent(target.id)}">${escapeHtml(record.name || target.name)}</a>`
+        : "";
+    }).join("");
+    const links = `${locationLinks}${recordLinks}`;
 
     return links
       ? `<div class="location-frequented">
@@ -408,6 +420,12 @@
           <h1>${escapeHtml(item.name)}</h1>
           ${locationMetadataHtml(item)}
           <p class="dossier-description">${escapeHtml(item.description)}</p>
+          ${item.visualDescription ? `
+            <div class="location-frequented">
+              <h2>Visual Description</h2>
+              <p>${escapeHtml(item.visualDescription)}</p>
+            </div>
+          ` : ""}
           ${frequented ? `
             <div class="location-frequented">
               <h2>Frequented For</h2>
@@ -415,6 +433,77 @@
             </div>
           ` : ""}
           ${locationRelatedLinksHtml(item)}
+        </article>
+      </div>
+    `;
+  }
+
+  function atlasCard(item) {
+    return `
+      <article class="card dossier-card location-card">
+        <a class="card-button" href="#/atlas/${encodeURIComponent(item.id)}">
+          ${imageHtml(item.artwork, item.name, "card-image dossier-thumb atlas-thumb")}
+          <div class="card-copy">
+            <span class="tag">${escapeHtml(item.classification)}</span>
+            <h3>${escapeHtml(item.name)}</h3>
+            <p>${escapeHtml(item.summary)}</p>
+            <span class="view-location">Open Atlas Reference</span>
+          </div>
+        </a>
+      </article>
+    `;
+  }
+
+  function atlasPage() {
+    activeRoute = "atlas";
+    const references = archive.atlas || [];
+    const content = references.length
+      ? `<div class="card-grid">${references.map(atlasCard).join("")}</div>`
+      : emptyState("Atlas references pending", "No approved public maps are in the archive.");
+    return `${pageHeading("Public geographic references", "Atlas", references.length)}${content}`;
+  }
+
+  function atlasDetailPage(id) {
+    activeRoute = "atlas";
+    const item = (archive.atlas || []).find(record => record.id === id);
+    if (!item) {
+      return `${pageHeading("Atlas references", "Map not found", null)}
+        ${emptyState("Reference unavailable", "This atlas route does not match an approved public map.")}`;
+    }
+
+    const locations = archive.locations || [];
+    const relatedLinks = (item.relatedIds || []).map(locationId => {
+      const location = locations.find(record => record.id === locationId);
+      return location
+        ? `<a class="relation-link" href="#/location/${encodeURIComponent(location.id)}">${escapeHtml(location.name)}</a>`
+        : "";
+    }).join("");
+
+    const labels = (item.mapLabels || []).map(label =>
+      `<li>${escapeHtml(label)}</li>`
+    ).join("");
+
+    return `
+      <a class="detail-back" href="#/atlas">Back to atlas</a>
+      <div class="atlas-layout">
+        <div class="detail-media atlas-media">${imageHtml(item.artwork, item.name, "")}</div>
+        <article class="detail-body location-detail">
+          <span class="tag">${escapeHtml(item.classification)}</span>
+          <p class="eyebrow">Atlas reference</p>
+          <h1>${escapeHtml(item.name)}</h1>
+          <p class="dossier-description">${escapeHtml(item.description)}</p>
+          ${labels ? `
+            <div class="location-frequented">
+              <h2>Map Labels</h2>
+              <ul>${labels}</ul>
+            </div>
+          ` : ""}
+          ${relatedLinks ? `
+            <div class="location-frequented">
+              <h2>Related Records</h2>
+              <div class="relation-list" aria-label="Related locations">${relatedLinks}</div>
+            </div>
+          ` : ""}
         </article>
       </div>
     `;
@@ -640,6 +729,11 @@
         break;
       case "dossier":
         content = detailPage("dossier", parts[1] || "");
+        break;
+      case "atlas":
+        content = parts[1]
+          ? atlasDetailPage(parts[1])
+          : atlasPage();
         break;
       case "location":
         content = locationDetailPage(parts[1] || "");

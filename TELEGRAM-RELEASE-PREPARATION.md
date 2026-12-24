@@ -122,6 +122,8 @@ If a bot or webhook is later required:
 - Confirm direct `#/dossier/ORG-HEX-COLLECTIVE` opens The Hex Collective dossier.
 - Confirm direct `#/dossier/PERSON-MADDOX-BENTLEY` opens Maddox Bentley's dossier.
 - Confirm direct `#/dossier/PERSON-KAIDEN-MATEO` opens Kaiden Mateo's dossier.
+- Confirm public `#/location/<location-id>` routes open the approved locations.
+- Confirm public `#/atlas/<atlas-id>` routes open only the two labeled atlas references.
 - Confirm asset images load.
 - Confirm missing portrait fallback renders correctly.
 - Confirm safe-area spacing around top and bottom navigation.
