@@ -73,6 +73,18 @@ firebase deploy --only hosting --project the-configuration-58bad
 
 Neither command changes GitHub Pages. Preview URLs expire after seven days by default. Firebase Hosting serves this static app without Firebase client SDKs or additional Firebase services; hash routes need no server rewrite.
 
+### Firebase security review
+
+- The Firebase-generated browser API key is restricted to `https://the-configuration-58bad.web.app/*`, `https://the-configuration-58bad.firebaseapp.com/*`, and the current preview domain `https://the-configuration-58bad--configuration-preview-faqd6lmm.web.app/*`. Read-only API probes reached the service from all three referrers, while a different referrer received HTTP 403. Referrer restrictions are not a substitute for authorization; see [Firebase API key guidance](https://firebase.google.com/docs/projects/api-keys).
+- The key's API allowlist decreased from 27 to 25 entries: `cloudconfig.googleapis.com` and `play.googleapis.com` were removed. `generativelanguage.googleapis.com` is not allowed. However, `firebasevertexai.googleapis.com` remains allowed; Firebase AI Logic can provide access to Gemini. Both services were disabled in the project when checked. `sqladmin.googleapis.com` also remains allowed but was disabled. An allowed API is not necessarily enabled or authorized.
+- This static application does not call Firebase client APIs. Potential allowlist removal candidates therefore include `datastore.googleapis.com`, `fcmregistrations.googleapis.com`, `firebaseappcheck.googleapis.com`, `firebaseappdistribution.googleapis.com`, `firebaseapphosting.googleapis.com`, `firebaseapptesters.googleapis.com`, `firebasedatabase.googleapis.com`, `firebasedataconnect.googleapis.com`, `firebasehosting.googleapis.com`, `firebaseinappmessaging.googleapis.com`, `firebaseinstallations.googleapis.com`, `firebaseml.googleapis.com`, `firebaseremoteconfig.googleapis.com`, `firebaseremoteconfigrealtime.googleapis.com`, `firebaserules.googleapis.com`, `firebasestorage.googleapis.com`, `firebasevertexai.googleapis.com`, `firestore.googleapis.com`, `fpnv.googleapis.com`, `identitytoolkit.googleapis.com`, `mlkit.googleapis.com`, `securetoken.googleapis.com`, and `sqladmin.googleapis.com`. Review `firebase.googleapis.com` and `logging.googleapis.com` carefully as well; do not remove shared dependencies blindly.
+- No Firebase apps were registered when checked, but unregistered or external clients could still use the key. Before changing its allowlist, review project owners, client configurations and available per-key usage metrics or logs, then test and obtain creator approval. API-key restrictions are not IAM permissions.
+- Billing was disabled when checked. All 51 files in the rebuilt production publish directory matched the validated preview by size and SHA-256. The Hosting-generated initialization endpoint also exposes a Firebase browser key, which identifies the project and is not itself an IAM credential. Scans and exclusion checks do not prove that all private credentials are absent from every public resource.
+
+### Compatibility review
+
+The creator reported successful browser testing of the Firebase preview on a desktop computer, laptop and Android smartphone. Testing on iOS browsers and in native Telegram clients remains outstanding; simulated Telegram checks do not replace physical-device testing.
+
 ### Separate remediation: GitHub Pages publication scope
 
 The existing GitHub Pages workflow publishes the repository root, making tracked documentation and development scripts publicly accessible. Review and, with creator approval, change that workflow to publish an isolated, approved application directory instead. Validate asset paths and direct hash routes before releasing any workflow change.
