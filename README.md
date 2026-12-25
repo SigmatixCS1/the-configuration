@@ -43,9 +43,39 @@ From the repository root:
 ```powershell
 python scripts\validate-release.py
 node --test scripts\test-dossiers.js
+python scripts\test-firebase-hosting.py
 ```
 
-The validator checks asset manifest integrity, JSON cross-references, HTML relative references, route definitions, and Telegram integration hooks. The Node.js tests check dossier profile and notes rendering. Neither command deploys or publishes the site.
+The validator checks asset manifest integrity, JSON cross-references, HTML relative references, route definitions, and Telegram integration hooks. The tests cover dossier rendering and Firebase publish-file selection. These commands do not deploy or publish the site.
+
+## Firebase Hosting preparation
+
+Firebase Hosting is configured alongside GitHub Pages for project `the-configuration-58bad`. The Firebase predeploy hook rebuilds `.firebase-hosting/` from the four application files and the approved, hash-verified assets in `asset-manifest.json`. Documentation, configuration, source videos and other repository files are not included. The generated directory is Git-ignored; do not put personal files in it.
+
+To run the local Hosting emulator, first prepare the site and then start the emulator:
+
+```powershell
+python scripts\prepare-firebase-hosting.py
+firebase emulators:start --only hosting --project the-configuration-58bad
+```
+
+After creator approval, deploy a temporary preview without modifying Firebase Authentication:
+
+```powershell
+firebase hosting:channel:deploy configuration-preview --project the-configuration-58bad --expires 7d --no-authorized-domains
+```
+
+After separate production approval, deploy the live site:
+
+```powershell
+firebase deploy --only hosting --project the-configuration-58bad
+```
+
+Neither command changes GitHub Pages. Preview URLs expire after seven days by default. Firebase Hosting serves this static app without Firebase client SDKs or additional Firebase services; hash routes need no server rewrite.
+
+### Separate remediation: GitHub Pages publication scope
+
+The existing GitHub Pages workflow publishes the repository root, making tracked documentation and development scripts publicly accessible. Review and, with creator approval, change that workflow to publish an isolated, approved application directory instead. Validate asset paths and direct hash routes before releasing any workflow change.
 
 ## Version
 

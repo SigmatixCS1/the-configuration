@@ -8,6 +8,10 @@ Thumbs.db
 node_modules/
 __pycache__/
 *.py[cod]
+/.firebase-hosting/
+/firebase-debug.log
+/firebase-debug.*.log
+/hosting-debug.log
 # Supplied animation masters contain audio; publish only silent derivatives.
 /assets/animations/configuration-cover.mp4
 /assets/animations/case-archive-banner.mp4

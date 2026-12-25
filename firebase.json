@@ -1,0 +1,23 @@
+{
+  "hosting": {
+    "site": "the-configuration-58bad",
+    "public": ".firebase-hosting",
+    "ignore": [
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "predeploy": [
+      "python scripts/prepare-firebase-hosting.py"
+    ]
+  },
+  "emulators": {
+    "hosting": {
+      "host": "127.0.0.1",
+      "port": 5000
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  }
+}
