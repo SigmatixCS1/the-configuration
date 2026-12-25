@@ -85,9 +85,15 @@ Neither command changes GitHub Pages. Preview URLs expire after seven days by de
 
 The creator reported successful browser testing of the Firebase preview on a desktop computer, laptop and Android smartphone. Testing on iOS browsers and in native Telegram clients remains outstanding; simulated Telegram checks do not replace physical-device testing.
 
-### Separate remediation: GitHub Pages publication scope
+## GitHub Pages publication scope
 
-The existing GitHub Pages workflow publishes the repository root, making tracked documentation and development scripts publicly accessible. Review and, with creator approval, change that workflow to publish an isolated, approved application directory instead. Validate asset paths and direct hash routes before releasing any workflow change.
+The proposed Pages workflow reuses `scripts/prepare-firebase-hosting.py` to build `.firebase-hosting/` from four application files and the 47 manifest-approved, hash-verified assets: 39 PNG images, one WebP image and seven silent optimized MP4 videos. It removes the preparer's internal marker in the temporary Actions workspace before uploading the directory. It does not publish documentation, scripts, configuration, the manifest or audio-bearing video masters. Relative asset paths and hash routes work under the repository subpath; the workflow does not modify Firebase Hosting.
+
+The previous Pages workflow published the repository root, exposing tracked documentation, scripts, the asset manifest and `VERSION`. Existing deployments retain that exposure until the updated workflow completes. The repository is public, so removing these files from Pages does not make them or Git history private. Never commit secrets; review any sensitive information already published separately.
+
+During the Firebase production browser test, some requests initially reported `ERR_CACHE_WRITE_FAILURE`. Direct HTTP checks succeeded, retesting with the browser cache disabled passed, and a later pass with caching enabled did not reproduce the errors. The evidence points to a transient browser or test-environment cache issue, but its exact cause is unconfirmed. Standalone Telegram SDK compatibility warnings were also observed; native Telegram and iOS device testing remain outstanding.
+
+After creator approval, review and commit the Pages changes, fetch `origin`, and check for divergence before synchronizing. Push the complete reviewed branch to `main` once; pushing triggers the Pages workflow. Monitor the workflow and verify the live routes and excluded paths. A push does not deploy Firebase, but it does expose committed content through the public repository.
 
 ## Version
 

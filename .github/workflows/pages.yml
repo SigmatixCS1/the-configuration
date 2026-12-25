@@ -27,10 +27,15 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare approved site files
+        run: |
+          python scripts/prepare-firebase-hosting.py
+          rm .firebase-hosting/.configuration-hosting-output
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: ".firebase-hosting"
 
       - name: Deploy
         id: deployment
